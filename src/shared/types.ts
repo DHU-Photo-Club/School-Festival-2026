@@ -95,6 +95,8 @@ export interface ExhibitState {
 	phase: Phase;
 	/** `intro` で入力したニックネーム。`idle` へ戻ると `null`。展示ディスプレイと写真用、管理画面には配信しない。 */
 	nickname: string | null;
+	/** ニックネーム入力時にアーカイブへの掲載を案内したか。旧バージョンの状態にはない。 */
+	archiveNoticeShown?: boolean;
 	/** `sequence` で再生中のシーケンスID。それ以外の段階では `null`。 */
 	sequenceId: string | null;
 	questionIndex: number | null;

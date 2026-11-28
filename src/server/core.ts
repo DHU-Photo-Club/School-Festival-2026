@@ -10,7 +10,7 @@ import {
 } from "../shared/machine.ts";
 import type { AdminState, AudioStatus, DeviceStatus, RoleState, ServerMessage } from "../shared/protocol.ts";
 import { parseClientMessage, toDisplayState, toSoundState } from "../shared/protocol.ts";
-import type { PublicResult, ResultRecord } from "../shared/result.ts";
+import type { PublicResult, ResultRecord, ResultUpload } from "../shared/result.ts";
 import { RESULT_ID_PATTERN } from "../shared/result.ts";
 import type { Answer, ExhibitState, Question, QuestionId, Role, Sequence, SessionResult } from "../shared/types.ts";
 import type { Judge } from "./ai/judge.ts";
@@ -59,7 +59,7 @@ export interface CoreOptions {
 	/** `judging` の最長の長さ。省略すると `DEFAULT_JUDGING_MAX_MS`。 */
 	judgingMaxMs?: number;
 	/** 結果の記録を保存した直後に呼ぶ。会場サーバーはここで結果ページへ公開する部分を外部へ送る。 */
-	onResult?: (result: PublicResult) => void;
+	onResult?: (result: ResultUpload) => void;
 	log?: (message: string) => void;
 }
 
@@ -145,7 +145,7 @@ export class ExhibitCore {
 	}
 
 	private adminView(state: ExhibitState): AdminState {
-		const { answers: _answers, nickname: _nickname, ...rest } = state;
+		const { answers: _answers, nickname: _nickname, archiveNoticeShown: _archiveNoticeShown, ...rest } = state;
 		return { ...rest, devices: this.devices() };
 	}
 
@@ -276,7 +276,12 @@ export class ExhibitCore {
 		if (record) {
 			this.options.store.put(resultKey(record.id), record);
 			const published = this.publicResult(record.id);
-			if (published) this.options.onResult?.(published);
+			if (published) {
+				const archive = state.archiveNoticeShown && state.nickname
+					? { id: crypto.randomUUID().replaceAll("-", ""), nickname: state.nickname, createdAt: record.createdAt }
+					: undefined;
+				this.options.onResult?.({ ...published, archive });
+			}
 			result = {
 				id: record.id,
 				name: record.color.name,

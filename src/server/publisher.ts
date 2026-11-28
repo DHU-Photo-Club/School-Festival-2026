@@ -1,4 +1,4 @@
-import type { PublicResult } from "../shared/result.ts";
+import type { ResultUpload } from "../shared/result.ts";
 import type { SqliteStore } from "./store.ts";
 
 /** 送信待ちの結果のキー。送れたら消す。 */
@@ -38,7 +38,7 @@ export class ResultPublisher {
 	}
 
 	/** 結果を送信待ちに加えて、すぐに送る。 */
-	enqueue(result: PublicResult): void {
+	enqueue(result: ResultUpload): void {
 		this.options.store.put(outboxKey(result.id), result);
 		void this.flush();
 	}
@@ -70,7 +70,7 @@ export class ResultPublisher {
 		if (this.timer) clearTimeout(this.timer);
 		this.timer = null;
 		let failed = false;
-		for (const result of this.options.store.list<PublicResult>("outbox:")) {
+		for (const result of this.options.store.list<ResultUpload>("outbox:")) {
 			if (this.closed) return;
 			const sent = await this.send(result);
 			// 送信中に閉じた場合は、SQLiteも閉じているため触らない。送信待ちは次の起動で送る。
@@ -93,7 +93,7 @@ export class ResultPublisher {
 	 * 送れたら `true`。送り直しても受け付けられない場合（公開期間の終了、内容の不備）も、送り直さないため `true` にする。
 	 * トークンの不一致（401、403）は設定を直して再起動すれば送れるため、送信待ちに残す。
 	 */
-	private async send(result: PublicResult): Promise<boolean> {
+	private async send(result: ResultUpload): Promise<boolean> {
 		const url = `${this.options.origin}/api/results/${encodeURIComponent(result.id)}`;
 		try {
 			const response = await (this.options.fetch ?? fetch)(url, {

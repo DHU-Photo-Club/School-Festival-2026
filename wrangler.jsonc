@@ -17,12 +17,10 @@
 	},
 	"kv_namespaces": [
 		// 結果ページへ公開する部分を、結果IDをキーにして公開終了日時まで保存する。
-		{ "binding": "RESULTS" }
+		{ "binding": "RESULTS", "id": "796fd97958c644e68a66631ee6fe0753" }
 	],
 	"vars": {
-		// 仮: 仕様書16章「Cloudflareアカウントのsubdomainと公開終了日時」の決定前の値。
-		// 初回デプロイ後、確定したworkers.devのURLを末尾スラッシュなしで設定する（仕様書10.1節）。
-		"PUBLIC_ORIGIN": "https://dpc-school-festival.tbd-subdomain.workers.dev",
+		"PUBLIC_ORIGIN": "https://dpc-school-festival.syashinbu-at-dhu.workers.dev",
 		"RESULTS_PUBLISHED_UNTIL": "2026-12-31T15:00:00Z"
 	}
 }

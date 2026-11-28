@@ -26,7 +26,7 @@ export const SETTLE_MARGIN_MS = 800;
 
 export type Command =
 	| { name: "start" }
-	| { name: "continue"; nickname: string }
+	| { name: "continue"; nickname: string; archiveNoticeShown?: boolean }
 	| { name: "answer"; questionId: string; answer: Answer }
 	| { name: "back" }
 	| { name: "openDoor" }
@@ -116,6 +116,7 @@ function toIdle(state: ExhibitState, at: number): ExhibitState {
 		sessionId: null,
 		phase: "idle",
 		nickname: null,
+		archiveNoticeShown: false,
 		sequenceId: null,
 		questionIndex: null,
 		answers: {},
@@ -196,7 +197,11 @@ export function applyCommand(state: ExhibitState, command: Command, context: Mac
 			if (state.phase !== "intro") return reject("INVALID_PHASE");
 			const nickname = normalizeNickname(command.nickname);
 			if (nickname === null) return reject("INVALID_NICKNAME");
-			return accept({ nickname, ...enterWithSequence("question", now, context.sequences) });
+			return accept({
+				nickname,
+				archiveNoticeShown: command.archiveNoticeShown === true,
+				...enterWithSequence("question", now, context.sequences),
+			});
 		}
 		case "answer": {
 			if (state.phase !== "question" || state.questionIndex === null) return reject("INVALID_PHASE");

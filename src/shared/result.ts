@@ -71,5 +71,10 @@ export interface PublicResult {
 	photoIds: readonly string[];
 }
 
+/** 会場サーバーからだけ送る、アーカイブの掲載情報を含むアップロード。 */
+export interface ResultUpload extends PublicResult {
+	archive?: { id: string; nickname: string; createdAt: number };
+}
+
 /** 結果IDの形式。推測されにくいよう、16桁の16進数にする。 */
 export const RESULT_ID_PATTERN = /^[0-9a-f]{16}$/;

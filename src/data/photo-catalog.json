@@ -4,7 +4,7 @@
 		"source": "_SDI1218-3.jpg",
 		"width": 1361,
 		"height": 2048,
-		"shareAllowed": true,
+		"shareAllowed": false,
 		"creditName": "撮影者名（仮）",
 		"colorTags": {
 			"overall": [
@@ -34,7 +34,7 @@
 		"source": "_SDI0743.jpg",
 		"width": 2048,
 		"height": 2048,
-		"shareAllowed": true,
+		"shareAllowed": false,
 		"creditName": "撮影者名（仮）",
 		"colorTags": {
 			"overall": [],
@@ -63,7 +63,7 @@
 		"source": "_SDI1092-2.jpg",
 		"width": 2048,
 		"height": 2048,
-		"shareAllowed": true,
+		"shareAllowed": false,
 		"creditName": "撮影者名（仮）",
 		"colorTags": {
 			"overall": [
@@ -94,7 +94,7 @@
 		"source": "_SDI0225.jpg",
 		"width": 2048,
 		"height": 1361,
-		"shareAllowed": true,
+		"shareAllowed": false,
 		"creditName": "撮影者名（仮）",
 		"colorTags": {
 			"overall": [
@@ -154,7 +154,7 @@
 		"source": "_SDI0565-2.jpg",
 		"width": 2048,
 		"height": 878,
-		"shareAllowed": true,
+		"shareAllowed": false,
 		"creditName": "撮影者名（仮）",
 		"colorTags": {
 			"overall": [
@@ -216,7 +216,7 @@
 		"source": "_SDI1195-3.jpg",
 		"width": 1361,
 		"height": 2048,
-		"shareAllowed": true,
+		"shareAllowed": false,
 		"creditName": "撮影者名（仮）",
 		"colorTags": {
 			"overall": [
@@ -275,7 +275,7 @@
 		"source": "_SDI1031-2.jpg",
 		"width": 2048,
 		"height": 2048,
-		"shareAllowed": true,
+		"shareAllowed": false,
 		"creditName": "撮影者名（仮）",
 		"colorTags": {
 			"overall": [],
@@ -333,7 +333,7 @@
 		"source": "_SDI1070-2.jpg",
 		"width": 1361,
 		"height": 2048,
-		"shareAllowed": true,
+		"shareAllowed": false,
 		"creditName": "撮影者名（仮）",
 		"colorTags": {
 			"overall": [],

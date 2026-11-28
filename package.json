@@ -16,6 +16,8 @@
     "test:e2e": "playwright test",
     "cf-typegen": "wrangler types src/results/worker-configuration.d.ts",
     "build:results": "node scripts/build-results.ts",
+    "build:archive": "vite build --config vite.archive.config.ts",
+    "preview:archive": "wrangler dev --config wrangler.archive.jsonc --local --ip 0.0.0.0 --port 5175",
     "deploy:results": "pnpm build && pnpm build:results && wrangler deploy",
     "export-photos": "node scripts/export-photos.ts",
     "export-sounds": "node scripts/export-sounds.ts",

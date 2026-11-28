@@ -198,7 +198,7 @@ function submitNickname(event: SubmitEvent) {
 		nicknameInput?.focus();
 		return;
 	}
-	send({ name: "continue", nickname });
+	send({ name: "continue", nickname, archiveNoticeShown: true });
 }
 
 /**
@@ -433,7 +433,7 @@ $effect(() => {
 								bind:value={nicknameDraft}
 								placeholder="好きな名前を入力..."
 								aria-invalid={nicknameTooLong}
-								aria-describedby="nickname-hint"
+								aria-describedby="nickname-archive nickname-hint"
 								autocomplete="off"
 								autocapitalize="off"
 								spellcheck="false"
@@ -454,6 +454,10 @@ $effect(() => {
 						</div>
 						<p id="nickname-hint" class="nickname-hint" aria-live="polite">
 							{nicknameTooLong ? `${NICKNAME_MAX_LENGTH}文字までにしてください` : ""}
+						</p>
+						<p id="nickname-archive" class="nickname-archive">
+							ニックネーム・診断で決まった色・公開許可済みの写真は、展示のアーカイブサイトに掲載されます。<br>
+							本名や連絡先を含まないニックネームを使ってください。
 						</p>
 					</form>
 				</section>
@@ -795,6 +799,14 @@ p {
 	margin-top: -24px;
 	font-size: 16px;
 	color: var(--muted);
+}
+.nickname-archive {
+	max-width: 500px;
+	margin: -24px 0 0;
+	font-size: 15px;
+	line-height: 1.6;
+	color: var(--muted);
+	text-align: center;
 }
 .question {
 	grid-template-rows: auto 1fr auto;

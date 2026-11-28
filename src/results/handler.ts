@@ -4,6 +4,7 @@ import { PHOTOS } from "../data/photos.ts";
 import type { PublicResult } from "../shared/result.ts";
 import { RESULT_ID_PATTERN } from "../shared/result.ts";
 import { goneResponse, notFoundResponse, resultAvailability } from "../shared/result-page.ts";
+import { parseArchivePublication, storeArchiveEntry } from "./archive.ts";
 
 /**
  * 結果ページのWorkerの環境（`wrangler.jsonc`）のうち、ここで使う部分。Workersの型に頼らず、単体テストで偽の環境を渡せるようにする。
@@ -13,7 +14,11 @@ import { goneResponse, notFoundResponse, resultAvailability } from "../shared/re
 export interface ResultsEnv {
 	RESULTS: {
 		get(key: string, type: "text"): Promise<string | null>;
-		put(key: string, value: string, options: { expiration: number }): Promise<void>;
+		put(key: string, value: string, options: { expiration: number; metadata?: unknown }): Promise<void>;
+		list<Metadata>(options: { prefix: string; cursor?: string }): Promise<
+			{ keys: { name: string; metadata?: Metadata }[] } &
+			({ list_complete: true } | { list_complete: false; cursor: string })
+		>;
 	};
 	ASSETS: { fetch(request: Request): Promise<Response> };
 	RESULTS_PUBLISHED_UNTIL: string;
@@ -35,6 +40,24 @@ const SHAREABLE_PHOTO_IDS = new Set(PHOTOS.filter((photo) => photo.shareAllowed)
 
 const text = (value: unknown): value is string =>
 	typeof value === "string" && value.length > 0 && value.length <= MAX_TEXT_LENGTH;
+
+async function readUpload(request: Request): Promise<string | null> {
+	const reader = request.body?.getReader();
+	if (!reader) return "";
+	const decoder = new TextDecoder();
+	let size = 0;
+	let raw = "";
+	for (;;) {
+		const chunk = await reader.read();
+		if (chunk.done) return raw + decoder.decode();
+		size += chunk.value.byteLength;
+		if (size > MAX_BODY_BYTES) {
+			await reader.cancel();
+			return null;
+		}
+		raw += decoder.decode(chunk.value, { stream: true });
+	}
+}
 
 /** 会場サーバーから届いた結果の確認。形の合わない項目があれば `null`。余分な項目は捨てる。 */
 export function parsePublicResult(value: unknown, id: string): PublicResult | null {
@@ -89,8 +112,8 @@ async function putResult(request: Request, env: ResultsEnv, id: string): Promise
 	if (Number.isNaN(until) || Date.now() >= until)
 		return new Response("Results are no longer published", { status: 410 });
 
-	const raw = await request.text();
-	if (new TextEncoder().encode(raw).byteLength > MAX_BODY_BYTES) return new Response("Too Large", { status: 413 });
+	const raw = await readUpload(request);
+	if (raw === null) return new Response("Too Large", { status: 413 });
 	let parsed: unknown;
 	try {
 		parsed = JSON.parse(raw);
@@ -99,11 +122,15 @@ async function putResult(request: Request, env: ResultsEnv, id: string): Promise
 	}
 	const result = parsePublicResult(parsed, id);
 	if (!result) return new Response("Invalid result", { status: 400 });
+	const archiveValue = (parsed as Record<string, unknown>).archive;
+	const archive = archiveValue === undefined ? null : parseArchivePublication(archiveValue);
+	if (archiveValue !== undefined && !archive) return new Response("Invalid archive entry", { status: 400 });
 
 	// 公開終了日時に消えるようにする。KVの期限は60秒より先でなければならないため、終了の直前に届いた結果は
 	// 終了から最長61秒後に消える（終了後は `/result/*` が410を返すため読めない）。
 	const expiration = Math.max(Math.floor(until / 1000), Math.ceil(Date.now() / 1000) + 61);
 	await env.RESULTS.put(id, JSON.stringify(result), { expiration });
+	if (archive) await storeArchiveEntry(env.RESULTS, archive, result, expiration);
 	return new Response(null, { status: 204 });
 }
 

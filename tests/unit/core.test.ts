@@ -3,15 +3,16 @@ import { QUESTIONS } from "../../src/data/questions.ts";
 import type { Judge } from "../../src/server/ai/judge.ts";
 import { STALE_AFTER_MS } from "../../src/server/core.ts";
 import { JUDGING_MS } from "../../src/shared/machine.ts";
-import type { ResultRecord } from "../../src/shared/result.ts";
+import { ARCHIVE_ID_PATTERN } from "../../src/shared/archive.ts";
+import type { ResultRecord, ResultUpload } from "../../src/shared/result.ts";
 import type { DisplayState, ExhibitState, Sequence } from "../../src/shared/types.ts";
 import type { FakeConnection } from "./helpers.ts";
 import { Harness, lastAdminState, sampleAnswer } from "./helpers.ts";
 
 /** 最後の質問の手前まで答える。 */
-function answerUntilLast(harness: Harness, ipad: FakeConnection) {
+function answerUntilLast(harness: Harness, ipad: FakeConnection, archiveNoticeShown = false) {
 	harness.command(ipad, { name: "start" });
-	harness.command(ipad, { name: "continue", nickname: "テスト" });
+	harness.command(ipad, { name: "continue", nickname: "テスト", archiveNoticeShown });
 	for (const question of QUESTIONS.slice(0, -1))
 		harness.command(ipad, { name: "answer", questionId: question.id, answer: sampleAnswer(question, 2) });
 }
@@ -45,6 +46,19 @@ function manualJudge() {
 }
 
 describe("接続と配信", () => {
+	it("掲載を案内した体験全員の結果を、固有の公開IDとニックネーム付きで送る", async () => {
+		const uploads: ResultUpload[] = [];
+		const harness = new Harness({ onResult: (result) => uploads.push(result) });
+		const ipad = harness.connect("controller");
+		answerUntilLast(harness, ipad, true);
+		await answerLast(harness, ipad);
+		expect(uploads).toHaveLength(1);
+		const [upload] = uploads;
+		expect(upload.archive).toMatchObject({ id: expect.stringMatching(ARCHIVE_ID_PATTERN), nickname: "テスト" });
+		expect(harness.core.publicResult(upload.id)).not.toHaveProperty("archive");
+		expect(harness.core.resultRecord(upload.id)).not.toHaveProperty("nickname");
+	});
+
 	it("接続した端末へ役割別の現在状態を送る", () => {
 		const harness = new Harness();
 		const ipad = harness.connect("controller");

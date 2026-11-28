@@ -32,7 +32,7 @@ export interface DeviceStatus {
 	audio?: AudioStatus | null;
 }
 
-export type AdminState = Omit<ExhibitState, "answers" | "nickname"> & { devices: DeviceStatus[] };
+export type AdminState = Omit<ExhibitState, "answers" | "nickname" | "archiveNoticeShown"> & { devices: DeviceStatus[] };
 
 export type RoleState = ExhibitState | DisplayState | SoundState | AdminState;
 
@@ -68,7 +68,9 @@ function parseCommand(value: unknown): Command | null {
 		case "continue":
 			// 長さと文字の検証は状態遷移で行い、不正なら現在状態を送り直して確定待ちを解除させる。
 			if (typeof value.nickname !== "string" || value.nickname.length > MAX_RAW_NICKNAME) return null;
-			return { name: "continue", nickname: value.nickname };
+			return value.archiveNoticeShown === true
+				? { name: "continue", nickname: value.nickname, archiveNoticeShown: true }
+				: { name: "continue", nickname: value.nickname };
 		case "answer":
 			if (!isId(value.questionId) || !isAnswer(value.answer)) return null;
 			// 2Dマップの位置は x と y だけを受け取る。

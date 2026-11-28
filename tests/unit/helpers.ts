@@ -3,7 +3,7 @@ import { PHOTOS } from "../../src/data/photos.ts";
 import { QUESTION_VERSION, QUESTIONS } from "../../src/data/questions.ts";
 import type { Judge } from "../../src/server/ai/judge.ts";
 import { createStubJudge } from "../../src/server/ai/judge.ts";
-import type { Connection, ConnectionMeta, Store } from "../../src/server/core.ts";
+import type { Connection, ConnectionMeta, CoreOptions, Store } from "../../src/server/core.ts";
 import { ExhibitCore } from "../../src/server/core.ts";
 import { answerCandidates } from "../../src/shared/answer.ts";
 import type { AdminState, RoleState, ServerMessage } from "../../src/shared/protocol.ts";
@@ -82,7 +82,7 @@ export class Harness {
 	 * `sequences` を省略すると、シーケンスを再生しない展示として動かす。
 	 * `judge` を省略すると、決まった二色を返す仮の選定（`AI_STUB=1` と同じ）を使う。`null` なら選定なし。
 	 */
-	constructor(options: { sequences?: readonly Sequence[]; judge?: Judge | null; judgingMaxMs?: number } = {}) {
+	constructor(options: { sequences?: readonly Sequence[]; judge?: Judge | null; judgingMaxMs?: number; onResult?: CoreOptions["onResult"] } = {}) {
 		const newResultId = () => {
 			this.resultCounter += 1;
 			return this.resultCounter.toString(16).padStart(16, "0");
@@ -113,6 +113,7 @@ export class Harness {
 			photos: PHOTOS,
 			judge,
 			judgingMaxMs: options.judgingMaxMs,
+			onResult: options.onResult,
 			log: (message) => this.log.push(message),
 		});
 	}
