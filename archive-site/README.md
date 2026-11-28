@@ -1,34 +1,34 @@
-# アーカイブ専用の仮公開
+# あなた色写真展 アーカイブ
 
-展示用アプリとは別の、仮データを使う静的サイトです。管理画面・展示API・Durable Objectは含みません。
+アーカイブ用Workerは、会場で診断が確定した結果の一覧と詳細を配信します。結果ページ用Workerのサービスバインディングを通じて、掲載内容と配布許可済みの写真を読み取ります。
 
-- ビルド: `pnpm build:archive`
-- 公開: `pnpm deploy:archive`
-- 公開用の設定: `wrangler.archive.jsonc`
-- Worker名: `anatairo-archive-2026`
-- 出力: `dist/archive`
+## ローカル確認
 
-公開前に `pnpm exec wrangler whoami` で写真部のCloudflareアカウントを確認してください。
-既存の展示用 `wrangler.jsonc` を使うデプロイとは別の公開先です。
+```sh
+pnpm build
+pnpm build:results
+pnpm build:archive
+```
 
-## ブランチ運用
+結果ページ用Workerはループバックで起動します。
 
-- `feat/archive-site-mobile`: 日々の実装・確認用。ここへのpushでは本番を更新しません。
-- `production`: 公開用。確認済みの変更を作業ブランチからPRでマージします。
-- Cloudflare Workers Buildsの本番ブランチは `production` を指定します。
-- ビルドコマンド: `pnpm build:archive`
-- デプロイコマンド: `pnpm exec wrangler deploy --config wrangler.archive.jsonc`
-- ルートディレクトリ: リポジトリ直下
+```sh
+pnpm exec wrangler dev --config wrangler.jsonc --local --ip 127.0.0.1 --port 5176 --inspector-port 9230
+```
 
-CloudflareのGit連携はダッシュボードで別途接続します。このファイルだけでは自動デプロイは有効になりません。
+別のターミナルでアーカイブ用Workerを起動します。
 
-### Cloudflareの接続済み設定
+```sh
+pnpm preview:archive
+```
 
-- アカウント: `syashinbu.at.dhu@gmail.com`
-- 公開URL: https://anatairo-archive-2026.syashinbu-at-dhu.workers.dev/
-- GitHub: `DHU-Photo-Club/School-Festival-2026`
-- 本番ブランチ: `production`（自動ビルド有効）
-- 本番以外の自動プレビュービルド: 無効。作業中はローカルプレビューで確認します。
-- ビルド環境: `NODE_VERSION=26.13.0`、`PNPM_VERSION=12.18.0`
+`http://localhost:5175/` を開きます。ローカルのWorkers KVが空の場合は、掲載結果がまだない旨を表示します。
 
-作業ブランチで確認後、`production`へのPRを作成し、マージすると本番が更新されます。
+## 公開
+
+1. `docs/SPEC.md` の14章に従って、写真部のCloudflareアカウントに結果ページ用Worker `dpc-school-festival` をデプロイします。会場側の `PUBLIC_ORIGIN`、公開終了日時、KV、`RESULTS_UPLOAD_TOKEN` を設定します。
+2. 写真カタログの配布許可と作者クレジットを確認します。変更した場合は結果ページ用Workerを再デプロイします。
+3. 連携コードを `production` へ反映し、Cloudflare Workers Buildsで `pnpm build:archive` と `pnpm exec wrangler deploy --config wrangler.archive.jsonc` を実行します。
+4. 会場サーバーを新しいビルドで起動し、通し診断で個別結果のQRを開けることと、アーカイブでニックネームを検索して写真を開けることを確認します。
+
+公開先は [あなた色写真展 アーカイブ](https://anatairo-archive-2026.syashinbu-at-dhu.workers.dev/) です。作業ブランチで変更を確認し、公開指示後に `production` へマージします。

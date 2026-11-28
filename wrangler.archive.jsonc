@@ -1,11 +1,13 @@
 {
- "$schema": "node_modules/wrangler/config-schema.json",
- "name": "anatairo-archive-2026",
- "compatibility_date": "2026-11-27",
- "workers_dev": true,
- "preview_urls": false,
- "assets": {
-  "directory": "./dist/archive",
-  "not_found_handling": "single-page-application"
- }
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "anatairo-archive-2026",
+	"main": "src/results/archive-site.ts",
+	"compatibility_date": "2026-10-01",
+	"workers_dev": true,
+	"preview_urls": false,
+	"assets": {
+		"directory": "./dist/archive",
+		"run_worker_first": ["/api/*", "/photos/*"]
+	},
+	"services": [{ "binding": "ARCHIVE_READER", "service": "dpc-school-festival", "entrypoint": "ArchiveReader" }]
 }

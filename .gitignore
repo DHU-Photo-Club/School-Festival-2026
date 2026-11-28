@@ -7,12 +7,23 @@ node_modules/
 # Artifacts
 .wrangler/
 dist/
+dist-results/
 test-results/
 playwright-report/
 
+# Exhibit state (SQLite)
+/data/
+
 # Secrets
-.dev.vars
-.dev.vars.*
+.env
+.env.*
+!.env.example
+
+# スマート電球の中継スクリプトの保存先（コントローラーの鍵と登録した電球）
+.matter-lights/
 
 # Personal references
 refs/
+
+# 素材の原本（写真、音など）。リポジトリには書き出した配信用のファイル（public/）だけを入れる
+/originals/

@@ -1,6 +1,6 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { scatterPosition } from "../../src/client/archive/scatter-layout.ts";
-import { createPreviewEntries } from "../../src/client/archive/entries.ts";
+import { archiveEntries } from "../../src/client/archive/entries.ts";
 
 const points = Array.from({ length: 50 }, (_, index) => scatterPosition(index));
 
@@ -42,10 +42,14 @@ describe("logo-centered scatter layout", () => {
 		}
 	});
 
-	it("preserves the sparse outer spiral and placement without consuming palette randomness", () => {
-		const random = vi.fn(() => 0.25);
-		const entries = createPreviewEntries(50, random);
-		expect(random).toHaveBeenCalledTimes(100);
+	it("preserves the sparse outer spiral and the uploaded colors", () => {
+		const entries = archiveEntries(points.map((_, index) => ({
+			id: `entry-${index + 1}`,
+			nickname: "テスト",
+			colors: ["sky", "jade"],
+			orbShape: index % 5,
+		})));
+		expect(entries.every((entry) => entry.colors.join(",") === "sky,jade")).toBe(true);
 		for (const [index, point] of points.entries()) expect({ x: entries[index].x, y: entries[index].y }).toEqual(point);
 		for (let i = 8; i < points.length; i++) {
 			expect(Math.hypot(points[i].x, points[i].y)).toBeCloseTo(Math.sqrt(220 ** 2 + 6400 * i ** 1.5), 9);

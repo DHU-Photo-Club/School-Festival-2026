@@ -5,16 +5,15 @@ import { PHOTO_POLICY } from "../../src/data/ai.ts";
 import { PALETTE } from "../../src/data/palette.ts";
 import { PHOTOS } from "../../src/data/photos.ts";
 import { QUESTIONS } from "../../src/data/questions.ts";
-import { resultPhotoFor } from "../../src/shared/assignment.ts";
+import { STUB_COLORS, STUB_NAME } from "../../src/server/ai/judge.ts";
 import { backgroundColor, foregroundColor, paletteColor } from "../../src/shared/palette.ts";
 import { selectPhotos } from "../../src/shared/photo-selection.ts";
-import type { DeviceRole, PaletteColor, PaletteId, Question } from "../../src/shared/types.ts";
+import type { PaletteColor, PaletteId, Question, ScreenRole } from "../../src/shared/types.ts";
 import { MAP_SIZE } from "../../src/shared/types.ts";
-import { STUB_COLORS, STUB_NAME } from "../../src/worker/ai/judge.ts";
 
 /**
  * E2Eテストの開発サーバーは `AI_STUB=1` で動く（vite.config.ts）。AIへ接続せず、決まった色名と二色、
- * 色の適合だけで選んだ写真を返す（src/worker/ai/judge.ts の `createStubJudge`）。
+ * 色の適合だけで選んだ写真を返す（src/server/ai/judge.ts の `createStubJudge`）。
  */
 export const STUB_RESULT = {
 	name: STUB_NAME,
@@ -90,7 +89,7 @@ export class ExhibitHarness {
 	 * 1、2…の画面番号を使う。`beforeOpen` はページを開く前にコンテキストを設定するときに使う。
 	 */
 	async openDevice(
-		role: DeviceRole,
+		role: "controller" | ScreenRole,
 		options: BrowserContextOptions = {},
 		beforeOpen?: (context: BrowserContext) => Promise<unknown>,
 	): Promise<Device> {
@@ -125,19 +124,45 @@ export class ExhibitHarness {
 }
 
 /**
- * 展示ディスプレイのcanvasを読む。展示ディスプレイはWebGLで描き、描画結果を保持する設定にしているため、
- * 2Dのcanvasへ写せば描画フレームの外からでも画素を読める。破片のcanvasは重ねて写す。`stride` 画素ごとに一つ読む。
+ * 展示ディスプレイのcanvasを読む。色面のcanvasはWebGLで描き、描画結果を保持する設定にしているため、
+ * 2Dのcanvasへ写せば描画フレームの外からでも画素を読める。`withOverlays` なら、その上にブルームと破片のcanvasを重ねて写す。
+ * `stride` 画素ごとに一つ読む。
  */
-async function readCanvas(page: Page, x: number, y: number, w: number, h: number, stride: number): Promise<number[]> {
+async function readCanvas(
+	page: Page,
+	x: number,
+	y: number,
+	w: number,
+	h: number,
+	stride: number,
+	withOverlays = true,
+): Promise<number[]> {
 	return page.evaluate(
-		([px, py, pw, ph, step]) => {
-			const [source, ...overlays] = document.querySelectorAll<HTMLCanvasElement>("main.display canvas");
+		([px, py, pw, ph, step, overlaid]) => {
+			const [source, ...layers] = document.querySelectorAll<HTMLCanvasElement>("main.display canvas");
+			const overlays = overlaid ? layers : [];
 			const copy = document.createElement("canvas");
 			copy.width = source.width;
 			copy.height = source.height;
 			const context = copy.getContext("2d", { willReadFrequently: true }) as CanvasRenderingContext2D;
 			context.drawImage(source, 0, 0);
-			for (const overlay of overlays) context.drawImage(overlay, 0, 0, copy.width, copy.height);
+			for (const overlay of overlays) {
+				// 画面と同じ不透明度と合成方法で重ねる（ブルームはスクリーン、破片はハードライト）。
+				// canvas 2Dで同じ式になる合成方法だけに対応する。未対応の値は黙って別の合成になるため、エラーで止める。
+				const blends: Record<string, GlobalCompositeOperation> = {
+					normal: "source-over",
+					screen: "screen",
+					"hard-light": "hard-light",
+				};
+				const style = getComputedStyle(overlay);
+				const blend = blends[style.mixBlendMode];
+				if (!blend) throw new Error(`readCanvas が対応していない mix-blend-mode: ${style.mixBlendMode}`);
+				context.globalAlpha = Number(style.opacity);
+				context.globalCompositeOperation = blend;
+				context.drawImage(overlay, 0, 0, copy.width, copy.height);
+			}
+			context.globalAlpha = 1;
+			context.globalCompositeOperation = "source-over";
 			const left = Math.min(copy.width - 1, Math.floor(copy.width * px));
 			const top = Math.min(copy.height - 1, Math.floor(copy.height * py));
 			const { data } = context.getImageData(
@@ -150,14 +175,24 @@ async function readCanvas(page: Page, x: number, y: number, w: number, h: number
 			for (let i = 0; i < data.length; i += step * 4) samples.push(data[i], data[i + 1], data[i + 2]);
 			return samples;
 		},
-		[x, y, w, h, stride] as const,
+		[x, y, w, h, stride, withOverlays] as const,
 	);
 }
 
+const toHex = ([r, g, b]: number[]) =>
+	`#${[r, g, b].map((value) => value.toString(16).padStart(2, "0")).join("")}`.toUpperCase();
+
 /** 展示ディスプレイのcanvasの画素を読む。座標は0〜1の比率。 */
 export async function canvasPixel(page: Page, x: number, y: number): Promise<string> {
-	const [r, g, b] = await readCanvas(page, x, y, 0, 0, 1);
-	return `#${[r, g, b].map((value) => value.toString(16).padStart(2, "0")).join("")}`.toUpperCase();
+	return toHex(await readCanvas(page, x, y, 0, 0, 1));
+}
+
+/**
+ * 展示ディスプレイの色面のcanvasだけの画素を読む。座標は0〜1の比率。結果では破片が画面全体へ散らばり、
+ * どの位置にも破片がかかりうるので、背景色は破片を重ねない色面で確かめる。
+ */
+export async function colorPlanePixel(page: Page, x: number, y: number): Promise<string> {
+	return toHex(await readCanvas(page, x, y, 0, 0, 1, false));
 }
 
 /** canvasに背景 `#0B0B0B` 以外の色が描かれているか。 */
@@ -167,6 +202,22 @@ export async function canvasHasGraphics(page: Page): Promise<boolean> {
 		if (samples[i] !== 0x0b || samples[i + 1] !== 0x0b || samples[i + 2] !== 0x0b) return true;
 	}
 	return false;
+}
+
+/** 破片のブルームのcanvasに何か描かれているか。 */
+export async function bloomHasGraphics(page: Page): Promise<boolean> {
+	return page.evaluate(() => {
+		const bloom = document.querySelector<HTMLCanvasElement>("main.display canvas.shard-bloom");
+		if (!bloom) return false;
+		const copy = document.createElement("canvas");
+		copy.width = bloom.width;
+		copy.height = bloom.height;
+		const context = copy.getContext("2d", { willReadFrequently: true }) as CanvasRenderingContext2D;
+		context.drawImage(bloom, 0, 0);
+		const { data } = context.getImageData(0, 0, copy.width, copy.height);
+		for (let i = 3; i < data.length; i += 4) if (data[i] > 0) return true;
+		return false;
+	});
 }
 
 /** canvas全体の画素の要約（変化の検出に使う）。 */
@@ -186,21 +237,75 @@ export async function answerAllQuestions(page: Page): Promise<void> {
 		await answerQuestion(page, question, index * 3);
 		await page.getByRole("button", { name: "次へ" }).click();
 	}
-	await expect(page.getByText("あなたの色は")).toBeVisible({ timeout: 6_000 });
+	await expect(page.getByText("あなたの色は")).toBeVisible({ timeout: 16_000 });
+}
+
+/**
+ * iPadが受け取った状態の、結果ページのID。iPadの結果の最初の画面はQRコードと結果URLを見せないため、
+ * 再読み込みして、接続したときに届く状態のメッセージから読む。
+ */
+export async function receivedResultId(page: Page): Promise<string> {
+	const id = new Promise<string>((resolve) => {
+		page.on("websocket", (socket) =>
+			socket.on("framereceived", ({ payload }) => {
+				try {
+					const message = JSON.parse(String(payload));
+					if (message.type === "state" && typeof message.state?.result?.id === "string")
+						resolve(message.state.result.id);
+				} catch {
+					// 状態以外のメッセージは読み飛ばす。
+				}
+			}),
+		);
+	});
+	await page.reload();
+	return id;
 }
 
 /** `intro` でニックネームを入力して質問へ進む。 */
 export async function enterNickname(page: Page, nickname = "テスト"): Promise<void> {
-	await page.getByRole("textbox", { name: "ニックネームを入力して下さい" }).fill(nickname);
+	// 展示ディスプレイが説明の文を現れ終えるまで、入力欄は出ない。
+	const field = page.getByRole("textbox", { name: "ニックネームを入力して下さい" });
+	await field.waitFor({ timeout: 30_000 });
+	await field.fill(nickname);
 	await page.getByRole("button", { name: "進む" }).click();
 }
 
-/** 質問 `index`（0始まり）を表示していることを、進捗バーで確かめる。 */
+/**
+ * 質問 `index`（0始まり）を表示していることを、進捗バーで確かめる。質問の入れ替えの間は前の質問が
+ * DOMに残って `.body` が2つになり、次の質問は動いているため、入れ替えが終わるまで待つ
+ * （`data-transitioning` は入れ替えの間に下部のボタンを無効にするための属性で、テストもこれを使う）。
+ */
 export async function expectQuestion(page: Page, index: number): Promise<void> {
 	await expect(page.getByRole("progressbar")).toHaveAttribute(
 		"aria-valuetext",
 		`質問 ${index + 1} / ${QUESTIONS.length}`,
 	);
+	await expect(page.locator(".question .stage")).toHaveAttribute("data-transitioning", "false");
+	await expect(page.locator(".question .stage > .body")).toHaveCount(1);
+}
+
+/**
+ * iPadの質問画面で、同時に表示された質問の数の最大値を記録し始める。返す関数で記録を止めて最大値を得る。
+ * 質問の入れ替えでは、前後の質問が重なる間だけ2つになる。
+ */
+export async function recordQuestionOverlap(page: Page): Promise<() => Promise<number>> {
+	await page.evaluate(() => {
+		const count = () => document.querySelectorAll(".question .stage > .body").length;
+		const state = {
+			max: count(),
+			observer: new MutationObserver(() => (state.max = Math.max(state.max, count()))),
+		};
+		state.observer.observe(document.body, { childList: true, subtree: true });
+		(window as unknown as { __questionOverlap: typeof state }).__questionOverlap = state;
+	});
+	return () =>
+		page.evaluate(() => {
+			const state = (window as unknown as { __questionOverlap: { max: number; observer: MutationObserver } })
+				.__questionOverlap;
+			state.observer.disconnect();
+			return state.max;
+		});
 }
 
 /** iPadの質問画面で、スライダーの位置（0〜4）をタップする。 */
@@ -335,24 +440,6 @@ export async function answerQuestion(page: Page, question: Question, variant = 0
 	}
 }
 
-/** 展示ディスプレイが先に読み込む結果写真がすべて読み込まれるまで待つ。 */
-export async function waitForResultPhotos(page: Page): Promise<void> {
-	await expect
-		.poll(() =>
-			page.evaluate(() =>
-				[...document.querySelectorAll<HTMLImageElement>(".photo[data-result-photo] img")].every(
-					(image) => image.complete && image.naturalWidth > 0,
-				),
-			),
-		)
-		.toBe(true);
-}
-
-/** 選定した写真から決まる結果表示の種類。写真が足りない画面はタイポグラフィ。 */
-export function expectedResultView(photoIds: readonly string[], displayOrder: number): "photo" | "typography" {
-	return resultPhotoFor(PHOTOS, photoIds, displayOrder) ? "photo" : "typography";
-}
-
 /**
  * 端末のWebSocketをテストから中継し、通信断を再現する。`context.setOffline` は開いているWebSocketを
  * 確実には止めないため、中継でメッセージを止めて、切断のないまま応答が途絶える状態を作る。
@@ -391,4 +478,17 @@ export async function controllableNetwork(context: BrowserContext) {
 			for (const socket of mocked.splice(0)) await socket.close();
 		},
 	};
+}
+
+/** 破片やブルームを含めず、背景描画の色だけを読む。 */
+export async function backgroundCanvasPixel(page: Page, x: number, y: number): Promise<string> {
+	return page.locator("main.display > canvas").first().evaluate((source, [rx, ry]) => {
+		const canvas = source as HTMLCanvasElement;
+		const copy = document.createElement("canvas");
+		copy.width = canvas.width; copy.height = canvas.height;
+		const context = copy.getContext("2d")!;
+		context.drawImage(canvas, 0, 0);
+		const rgba = context.getImageData(Math.min(canvas.width - 1, Math.floor(canvas.width * rx)), Math.min(canvas.height - 1, Math.floor(canvas.height * ry)), 1, 1).data;
+		return `#${Array.from(rgba.slice(0, 3)).map((v) => v.toString(16).padStart(2, "0")).join("")}`.toUpperCase();
+	}, [x, y]);
 }

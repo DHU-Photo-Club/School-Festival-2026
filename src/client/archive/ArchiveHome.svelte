@@ -4,12 +4,13 @@
 	import { blur } from "svelte/transition";
 	import { cubicInOut } from "svelte/easing";
 	import { BgmPlayer, type BgmStatus } from "./bgm-player";
-	import { previewEntries, type ArchiveEntry } from "./entries";
+	import { ARCHIVE_PATH, type ArchiveDetail as ArchiveDetailResponse, type ArchiveSummary } from "../../shared/archive.ts";
+	import { archiveEntries, type ArchiveEntry } from "./entries";
 	import ScatterView from "./ScatterView.svelte";
 	import ArchiveLogo from "./ArchiveLogo.svelte";
 	import OrbImage from "./OrbImage.svelte";
 	import ArchiveDetail from "./ArchiveDetail.svelte";
-	import { previewDetail } from "./detail";
+	import { archiveDetail, type ArchiveDetailData } from "./detail";
 	let detailId = $state<string | null>(null);
 	function openEntry(id: string) {
 		// Update the address without starting a browser fragment navigation.
@@ -24,8 +25,55 @@
 		return () => { window.removeEventListener("hashchange", sync); window.removeEventListener("popstate", sync); };
 	});
 
-	let { entries = previewEntries }: { entries?: ArchiveEntry[] } = $props();
+	let entries = $state.raw<ArchiveEntry[]>([]);
+	let archiveStatus = $state<"loading" | "ready" | "closed" | "error">("loading");
+	let listAttempt = $state(0);
+	$effect(() => {
+		void listAttempt;
+		const controller = new AbortController();
+		archiveStatus = "loading";
+		void fetch(ARCHIVE_PATH, { signal: controller.signal }).then(async (response) => {
+			if (controller.signal.aborted) return;
+			if (response.status === 410) {
+				archiveStatus = "closed";
+				return;
+			}
+			if (!response.ok) throw new Error(`HTTP ${response.status}`);
+			const summaries: ArchiveSummary[] = await response.json();
+			if (controller.signal.aborted) return;
+			entries = archiveEntries(summaries);
+			archiveStatus = "ready";
+		}).catch(() => {
+			if (!controller.signal.aborted) archiveStatus = "error";
+		});
+		return () => controller.abort();
+	});
 	let selectedEntry = $derived(entries.find((entry) => entry.id === detailId));
+	let detail = $state.raw<{ id: string; data: ArchiveDetailData } | null>(null);
+	let detailError = $state<"missing" | "failed" | null>(null);
+	let detailAttempt = $state(0);
+	let selectedDetail = $derived(detail && detail.id === selectedEntry?.id ? detail.data : null);
+	$effect(() => {
+		void detailAttempt;
+		const id = selectedEntry?.id;
+		detail = null;
+		detailError = null;
+		if (!id) return;
+		const controller = new AbortController();
+		void fetch(`${ARCHIVE_PATH}/${encodeURIComponent(id)}`, { signal: controller.signal }).then(async (response) => {
+			if (controller.signal.aborted) return;
+			if (response.status === 404 || response.status === 410) {
+				detailError = "missing";
+				return;
+			}
+			if (!response.ok) throw new Error(`HTTP ${response.status}`);
+			const record: ArchiveDetailResponse = await response.json();
+			if (!controller.signal.aborted) detail = { id, data: archiveDetail(record) };
+		}).catch(() => {
+			if (!controller.signal.aborted) detailError = "failed";
+		});
+		return () => controller.abort();
+	});
 	let nickname = $state("");
 	let bgm: HTMLAudioElement;
 	let player: BgmPlayer | undefined;
@@ -115,7 +163,7 @@
 	</div>
 {/snippet}
 
-<main class="archive-page" class:grid-scrolled={gridScrolled} data-layout={viewMode} inert={!!selectedEntry} aria-hidden={!!selectedEntry}>
+<main class="archive-page" class:grid-scrolled={gridScrolled} data-layout={viewMode} inert={!!selectedDetail} aria-hidden={!!selectedDetail}>
 	<div bind:this={canvas} class="archive-canvas">
 
 	{#if viewMode === "grid"}
@@ -128,8 +176,6 @@
 						<div class="grid-orb"><OrbImage src={entry.gridImage} motionKey={entry.id} paused={!!selectedEntry} /></div>
 						<p class="grid-caption">{entry.nickname}</p>
 					</div>
-				{:else}
-					<p class="empty-results" role="status">該当するニックネームが見つかりません</p>
 				{/each}
 			</div>
 		</section>
@@ -157,7 +203,21 @@
 		<img src={sound.state === "playing" ? "/archive/figma/67e77.svg" : "/archive/figma/fac56.svg"} alt="" use:uiIntro.part={{ group: "sound", layer: 1 }} />
 	</button>
 	{#if sound.error}<p class="sound-error" role="status">{sound.error}</p>{/if}
+	{#if archiveStatus !== "ready" || !entries.length}
+		<div class="archive-status">
+			<p role="status">{archiveStatus === "loading" ? "結果を読み込んでいます" : archiveStatus === "closed" ? "アーカイブの公開は終了しました" : archiveStatus === "error" ? "結果を読み込めませんでした" : "掲載された結果はまだありません"}</p>
+			{#if archiveStatus === "error"}<button type="button" onclick={() => listAttempt++}>再読み込み</button>{/if}
+		</div>
+	{/if}
+	{#if detailId && archiveStatus === "ready" && !selectedDetail}
+		<div class="archive-status detail-status">
+			<p role="status">{!selectedEntry || detailError === "missing" ? "この結果は表示できません" : detailError ? "詳細を読み込めませんでした" : "詳細を読み込んでいます"}</p>
+			{#if detailError === "failed"}<button type="button" onclick={() => detailAttempt++}>再読み込み</button>{/if}
+			<button type="button" onclick={closeEntry}>閉じる</button>
+		</div>
+	{/if}
 
+	{#if entries.length}
 	{#if searchQuery}
 		<div class="search-results" role="group" aria-label="検索結果">
 			{#if matches.length > 1}<button type="button" aria-label="前の検索結果" onclick={() => nextResult(-1)}>‹</button>{/if}
@@ -199,11 +259,18 @@
 				<img src="/archive/figma/40050.svg" alt="" use:uiIntro.part={{ group: "view", layer: 2, item: 1 }} />
 			</button>
 		</div>
+	{/if}
 	</div>
 </main>
-{#if selectedEntry}<ArchiveDetail entry={selectedEntry} detail={previewDetail(selectedEntry.id)} playing={sound.state === "playing"} toggleSound={() => player?.toggle()} close={closeEntry} {reducedMotion} />{/if}
+{#if selectedEntry && selectedDetail}
+	{#key selectedEntry.id}<ArchiveDetail entry={selectedEntry} detail={selectedDetail} playing={sound.state === "playing"} toggleSound={() => player?.toggle()} close={closeEntry} {reducedMotion} />{/key}
+{/if}
 
 <style>
+	.archive-status { position: absolute; inset: auto 16px max(96px, env(safe-area-inset-bottom)) 16px; z-index: 8; text-align: center; color: #eee; font-size: 15px; pointer-events: none; }
+	.archive-status p { margin: 0 0 8px; }
+	.archive-status button { padding: 8px 16px; border: 1px solid #aaa; border-radius: 8px; color: white; background: #272727; cursor: pointer; pointer-events: auto; }
+	.detail-status { inset-block-end: max(120px, env(safe-area-inset-bottom)); }
 	.archive-page {
 		position: fixed;
 		inset: 0;
@@ -475,15 +542,6 @@
 		font-size: 12.781px;
 		line-height: 1.45;
 		overflow-wrap: anywhere;
-	}
-
-	.empty-results {
-		grid-column: 1 / -1;
-		margin: 20px 0;
-		color: #9a9a9a;
-		font-family: sans-serif;
-		font-size: 13px;
-		text-align: center;
 	}
 
 	.edge-fade { position: absolute; z-index: 3; left: 0; right: 0; pointer-events: none; }

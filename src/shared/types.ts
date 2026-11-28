@@ -65,14 +65,17 @@ export type Phase = (typeof PHASES)[number];
 
 export type QuestionId = string;
 
-/** 端末の役割。診断用iPadは `controller`。 */
+/**
+ * 端末の役割。診断用iPadは `controller`、スマート電球の中継スクリプト（`scripts/light-bridge.ts`）は `light`、
+ * 会場のスピーカーから音を出すサウンド用の画面（`/sound`）は `sound`。
+ */
 export type ScreenRole = "display" | "photo";
-export type DeviceRole = "controller" | ScreenRole;
+export type DeviceRole = "controller" | ScreenRole | "light" | "sound";
 export type Role = DeviceRole | "admin";
 
 /**
  * 一回の体験の結果のうち、各画面へ配信する部分。AIが選んだ二色と色名、選んだ写真。
- * 全文（読み取り、各色の理由、写真の根拠）は `ResultRecord` としてDurable Objectに保存する。
+ * 全文（読み取り、各色の理由、写真の根拠）は `ResultRecord` として会場サーバーに保存する。
  */
 export interface SessionResult {
 	/** 結果ページのID（`/result/{id}`）。 */
@@ -92,6 +95,8 @@ export interface ExhibitState {
 	phase: Phase;
 	/** `intro` で入力したニックネーム。`idle` へ戻ると `null`。展示ディスプレイと写真用、管理画面には配信しない。 */
 	nickname: string | null;
+	/** ニックネーム入力時にアーカイブへの掲載を案内したか。旧バージョンの状態にはない。 */
+	archiveNoticeShown?: boolean;
 	/** `sequence` で再生中のシーケンスID。それ以外の段階では `null`。 */
 	sequenceId: string | null;
 	questionIndex: number | null;
@@ -107,6 +112,10 @@ export interface ExhibitState {
 	previewColorId: PaletteId | null;
 	phaseStartedAt: number;
 	phaseEndsAt: number | null;
+	/** 直前に質問の回答を受け付けた時刻。展示ディスプレイは、この時刻から中心の波紋を広げる。`idle` へ戻ると `null`。 */
+	answeredAt: number | null;
+	/** `result` でiPadの「扉を開く」を受け付けた時刻。展示ディスプレイは、この時刻から中央に扉を出す。`idle` へ戻ると `null`。 */
+	doorOpenedAt: number | null;
 	revision: number;
 	accepting: boolean;
 }
@@ -117,8 +126,26 @@ export type DisplayResult = Pick<SessionResult, "name" | "colors" | "photoIds">;
 /** 展示ディスプレイと写真用へ配信する状態（仕様書8.3節）。 */
 export type DisplayState = Pick<
 	ExhibitState,
-	"sessionId" | "phase" | "sequenceId" | "previewColorId" | "phaseStartedAt" | "phaseEndsAt" | "revision"
-> & { result: DisplayResult | null };
+	| "sessionId"
+	| "phase"
+	| "sequenceId"
+	| "previewColorId"
+	| "phaseStartedAt"
+	| "phaseEndsAt"
+	| "answeredAt"
+	| "doorOpenedAt"
+	| "revision"
+> & {
+	result: DisplayResult | null;
+	/** 表示する質問の番号。旧データ・描画調整用の台本では省略できる。回答内容は含まない。 */
+	questionIndex?: number | null;
+};
+
+/**
+ * サウンド用（`/sound`）へ配信する状態。展示ディスプレイと同じ範囲に、質問ごとのナレーションと回答SEを選ぶための
+ * 質問の番号を加える。回答内容とニックネームは含めない。
+ */
+export type SoundState = DisplayState & Pick<ExhibitState, "questionIndex">;
 
 /** 2Dマップ上の位置。`x` は左端0から右端1、`y` は上端0から下端1。 */
 export interface MapPoint {
@@ -222,8 +249,6 @@ export interface Photo {
 	id: string;
 	width: number;
 	height: number;
-	idleEnabled: boolean;
-	idleOrder: number;
 	shareAllowed: boolean;
 	creditName: string | null;
 	creditUrl?: string;

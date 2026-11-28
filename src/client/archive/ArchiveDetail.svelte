@@ -74,13 +74,17 @@
 		</div>
 		<h1 id="detail-title">{detail.colorName}</h1>
 		<p class="nickname">{entry.nickname}</p>
-		<p class="description">{detail.description}</p>
 	</header>
 	<div class="photos" aria-label="展示写真">
 		{#each detail.photos as photo (photo.id)}
-			<button class="photo-button" type="button" aria-label={`${photo.alt}の詳細を開く`} onclick={() => { selectedPhotoId = photo.id; }}>
-				{#if photo.src}<img class="photo" src={photo.src} alt={photo.alt} loading="lazy" />{:else}<span class="photo" role="img" aria-label={`${photo.alt}（準備中）`}></span>{/if}
-			</button>
+			<figure>
+				<button class="photo-button" type="button" aria-label={`${photo.alt}の詳細を開く`} onclick={() => { selectedPhotoId = photo.id; }}>
+					<img class="photo" src={photo.src} alt={photo.alt} loading="lazy" />
+				</button>
+				<figcaption>© {photo.creditName}</figcaption>
+			</figure>
+		{:else}
+			<p class="no-photos">公開できる写真はありません</p>
 		{/each}
 	</div>
 </div>
@@ -114,13 +118,14 @@
 	.mark svg { display:block; isolation:isolate; }
 	h1 { margin:18px 0 0; font-size:35px; line-height:50px; font-weight:500; overflow-wrap:anywhere; }
 	.nickname { margin:0; color:#b9b9b9; font-size:16.25px; line-height:24px; overflow-wrap:anywhere; }
-	.description { margin:32px 0 0; font-size:16.25px; line-height:1.45; color:#b9b9b9; overflow-wrap:anywhere; white-space:pre-line; }
 	.photos { max-width:960px; margin:35px auto 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; }
+	figure { margin:0; }
+	figcaption { padding:4px 6px 12px; font-size:13px; color:#b9b9b9; overflow-wrap:anywhere; }
+	.no-photos { grid-column:1 / -1; text-align:center; color:#b9b9b9; }
 	.photo { display:block; width:100%; aspect-ratio:177.5/235; object-fit:cover; background:#272727; }
 	.photo-button { position:relative; inset:auto; z-index:auto; display:block; width:100%; height:auto; border-radius:0; background:#272727; backdrop-filter:none; cursor:zoom-in; }
 	@media(min-width:768px) {
 		header { max-width:640px; }
-		.description { line-height:1.7; }
 		.photos { grid-template-columns:repeat(3,minmax(0,1fr)); }
 	}
 	@media(min-width:1100px) { .photos { grid-template-columns:repeat(4,minmax(0,1fr)); } }

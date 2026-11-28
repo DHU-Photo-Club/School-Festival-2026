@@ -1,17 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { QUESTIONS } from "../../src/data/questions.ts";
-import { INACTIVITY_MS, JUDGING_MS, RESULT_MS } from "../../src/shared/machine.ts";
-import type { ResultRecord } from "../../src/shared/result.ts";
+import type { Judge } from "../../src/server/ai/judge.ts";
+import { STALE_AFTER_MS } from "../../src/server/core.ts";
+import { JUDGING_MS } from "../../src/shared/machine.ts";
+import { ARCHIVE_ID_PATTERN } from "../../src/shared/archive.ts";
+import type { ResultRecord, ResultUpload } from "../../src/shared/result.ts";
 import type { DisplayState, ExhibitState, Sequence } from "../../src/shared/types.ts";
-import type { Judge } from "../../src/worker/ai/judge.ts";
-import { STALE_AFTER_MS } from "../../src/worker/core.ts";
 import type { FakeConnection } from "./helpers.ts";
 import { Harness, lastAdminState, sampleAnswer } from "./helpers.ts";
 
 /** 最後の質問の手前まで答える。 */
-function answerUntilLast(harness: Harness, ipad: FakeConnection) {
+function answerUntilLast(harness: Harness, ipad: FakeConnection, archiveNoticeShown = false) {
 	harness.command(ipad, { name: "start" });
-	harness.command(ipad, { name: "continue", nickname: "テスト" });
+	harness.command(ipad, { name: "continue", nickname: "テスト", archiveNoticeShown });
 	for (const question of QUESTIONS.slice(0, -1))
 		harness.command(ipad, { name: "answer", questionId: question.id, answer: sampleAnswer(question, 2) });
 }
@@ -45,6 +46,19 @@ function manualJudge() {
 }
 
 describe("接続と配信", () => {
+	it("掲載を案内した体験全員の結果を、固有の公開IDとニックネーム付きで送る", async () => {
+		const uploads: ResultUpload[] = [];
+		const harness = new Harness({ onResult: (result) => uploads.push(result) });
+		const ipad = harness.connect("controller");
+		answerUntilLast(harness, ipad, true);
+		await answerLast(harness, ipad);
+		expect(uploads).toHaveLength(1);
+		const [upload] = uploads;
+		expect(upload.archive).toMatchObject({ id: expect.stringMatching(ARCHIVE_ID_PATTERN), nickname: "テスト" });
+		expect(harness.core.publicResult(upload.id)).not.toHaveProperty("archive");
+		expect(harness.core.resultRecord(upload.id)).not.toHaveProperty("nickname");
+	});
+
 	it("接続した端末へ役割別の現在状態を送る", () => {
 		const harness = new Harness();
 		const ipad = harness.connect("controller");
@@ -53,10 +67,13 @@ describe("接続と配信", () => {
 		expect(ipad.lastState()).toHaveProperty("answers");
 		expect(Object.keys(display.lastState<DisplayState>()).sort()).toEqual(
 			[
+				"answeredAt",
+				"doorOpenedAt",
 				"phase",
 				"phaseEndsAt",
 				"phaseStartedAt",
 				"previewColorId",
+				"questionIndex",
 				"result",
 				"revision",
 				"sequenceId",
@@ -72,12 +89,16 @@ describe("接続と配信", () => {
 		const ipad = harness.connect("controller");
 		const display = harness.connect("display", 1);
 		const photo = harness.connect("photo", 1);
+		const light = harness.connect("light");
 		const admin = harness.connect("admin");
 		harness.command(ipad, { name: "start" });
 		harness.command(ipad, { name: "continue", nickname: "ひみつ" });
 		expect(ipad.lastState()).toMatchObject({ phase: "question", nickname: "ひみつ" });
 		expect(JSON.stringify(display.lastState())).not.toContain("ひみつ");
 		expect(JSON.stringify(photo.lastState())).not.toContain("ひみつ");
+		expect(JSON.stringify(light.lastState())).not.toContain("ひみつ");
+		// 電球の中継には展示ディスプレイと同じ範囲を送る。
+		expect(light.lastState()).toEqual(display.lastState());
 		expect(JSON.stringify(lastAdminState(admin))).not.toContain("ひみつ");
 	});
 
@@ -119,10 +140,15 @@ describe("接続と配信", () => {
 		const harness = new Harness();
 		const ipad = harness.connect("controller");
 		const display = harness.connect("display", 1);
+		const light = harness.connect("light");
 		const admin = harness.connect("admin");
 		harness.command(ipad, { name: "forceReset" });
 		harness.command(display, { name: "start" });
+		harness.command(light, { name: "start" });
+		harness.command(light, { name: "previewColor", colorId: "sky" });
 		harness.command(admin, { name: "start" });
+		harness.command(admin, { name: "openDoor" });
+		harness.command(display, { name: "openDoor" });
 		expect(harness.core.current()).toMatchObject({ phase: "idle", revision: 0 });
 	});
 
@@ -365,57 +391,67 @@ describe("強制リセット", () => {
 	});
 });
 
-describe("期限", () => {
-	it("result 開始から60秒後に操作がなくても idle へ戻して全端末へ配信する", async () => {
-		const harness = new Harness();
-		const ipad = harness.connect("controller");
-		const display = harness.connect("display", 1);
-		await answerAll(harness, ipad);
-		harness.advance(JUDGING_MS);
-		harness.alarm();
-		expect(display.lastState()).toMatchObject({ phase: "result" });
-		harness.advance(RESULT_MS);
-		harness.alarm();
-		expect(display.lastState()).toMatchObject({ phase: "idle", sessionId: null });
-		expect(ipad.lastState()).toMatchObject({ phase: "idle" });
-	});
-
-	it("「最初に戻る」で全端末が同じ状態更新で idle へ戻る", async () => {
+describe("管理画面から待機へ戻す", () => {
+	it("60秒経過やiPadの旧コマンドでは結果を維持し、管理画面の強制リセットを全端末に配信する", async () => {
 		const harness = new Harness();
 		const ipad = harness.connect("controller");
 		const displays = [1, 2, 3].map((screen) => harness.connect("display", screen));
+		const admin = harness.connect("admin");
 		await answerAll(harness, ipad);
 		harness.advance(JUDGING_MS);
-		harness.command(ipad, { name: "returnToIdle" });
+		harness.alarm();
+		const result = harness.core.current();
+		expect(result.phase).toBe("result");
+		expect(harness.core.nextWakeAt()).toBeNull();
+		harness.advance(60_001);
+		harness.alarm();
+		harness.send(ipad, { type: "command", command: { name: "returnToIdle" } });
+		harness.command(ipad, { name: "forceReset" });
+		expect(harness.core.current()).toEqual(result);
+		for (const display of displays) expect(display.lastState()).toMatchObject({ phase: "result" });
+
+		harness.command(admin, { name: "forceReset" });
 		const revision = harness.core.current().revision;
-		for (const display of displays) expect(display.lastState()).toMatchObject({ phase: "idle", revision });
+		for (const connection of [ipad, ...displays, admin]) {
+			expect(connection.lastState()).toMatchObject({ phase: "idle", sessionId: null, result: null, revision });
+		}
 	});
 
-	it("question で5分操作がなければ idle へ戻して回答を消去する", () => {
+	it("導入と回答中は5分を過ぎてもセッションと回答を保持する", () => {
 		const harness = new Harness();
 		const ipad = harness.connect("controller");
 		harness.command(ipad, { name: "start" });
+		const intro = harness.core.current();
+		expect(intro.phase).toBe("intro");
+		expect(harness.core.nextWakeAt()).toBeNull();
+		harness.advance(300_001);
+		harness.alarm();
+		expect(harness.core.current()).toEqual(intro);
+
 		harness.command(ipad, { name: "continue", nickname: "テスト" });
 		harness.command(ipad, { name: "answer", questionId: QUESTIONS[0].id, answer: sampleAnswer(QUESTIONS[0]) });
-		expect(harness.core.nextWakeAt()).toBe(harness.time + INACTIVITY_MS);
-		harness.advance(INACTIVITY_MS);
+		const question = harness.core.current();
+		expect(question).toMatchObject({ phase: "question", questionIndex: 1, sessionId: intro.sessionId });
+		expect(harness.core.nextWakeAt()).toBeNull();
+		harness.advance(300_001);
 		harness.alarm();
-		expect(harness.store.get<ExhibitState>("state")).toMatchObject({ phase: "idle", answers: {} });
+		expect(harness.store.get<ExhibitState>("state")).toEqual(question);
 	});
 
-	it("期限切れの状態を送らず、接続時にも期限を確認する", async () => {
+	it("接続時に判定の期限を確認し、結果を配信する", async () => {
 		const harness = new Harness();
 		const ipad = harness.connect("controller");
 		await answerAll(harness, ipad);
-		harness.advance(JUDGING_MS + RESULT_MS + 5);
+		harness.advance(JUDGING_MS + 60_001);
 		const display = harness.connect("display", 1);
-		expect(display.lastState()).toMatchObject({ phase: "idle" });
+		expect(display.lastState()).toMatchObject({ phase: "result", phaseEndsAt: null });
 	});
 });
 
 describe("管理画面の端末一覧", () => {
 	it("接続中の端末を種別と画面番号の順に並べる", () => {
 		const harness = new Harness();
+		harness.connect("light");
 		harness.connect("photo", 1);
 		harness.connect("display", 2);
 		harness.connect("display", 1);
@@ -426,6 +462,7 @@ describe("管理画面の端末一覧", () => {
 			["display", 1],
 			["display", 2],
 			["photo", 1],
+			["light", null],
 		]);
 	});
 

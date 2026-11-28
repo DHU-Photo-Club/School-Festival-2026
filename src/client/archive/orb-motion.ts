@@ -15,32 +15,40 @@ function hashKey(value: string): number {
 export function orbDrift(key: string) {
 	const seed = hashKey(key);
 	const seconds = 18 + (seed % 8001) / 1000;
-	return { seconds, offsetSeconds: ((seed >>> 10) % 10000) / 10000 * seconds, x: 3 + ((seed >>> 4) % 4), y: 4 + ((seed >>> 7) % 4) };
+	return {
+		seconds,
+		offsetSeconds: (((seed >>> 10) % 10000) / 10000) * seconds,
+		x: 3 + ((seed >>> 4) % 4),
+		y: 4 + ((seed >>> 7) % 4),
+	};
 }
 
 /** One quarter of the pieces reach farther; stable across modes without palette randomness. */
 export function orbShardSpreadDistance(key: string, index: number): number {
 	const seed = hashKey(key);
-	return (index + seed % 4) % 4 === 0 ? 9 + (((seed >>> 4) + Math.floor(index / 4) * 7) % 4) : 6;
+	return (index + (seed % 4)) % 4 === 0 ? 9 + (((seed >>> 4) + Math.floor(index / 4) * 7) % 4) : 6;
 }
 
 /** The local triangle's centroid determines its outward direction before parent rotation. */
 export function orbShardSpread(path: string, cx: number, cy: number, distance = 6) {
-	const points = [...path.matchAll(/[ML]\s*([-+\d.e]+)[ ,]+([-+\d.e]+)/gi)].map((match) => ({ x: Number(match[1]), y: Number(match[2]) }));
+	const points = [...path.matchAll(/[ML]\s*([-+\d.e]+)[ ,]+([-+\d.e]+)/gi)].map((match) => ({
+		x: Number(match[1]),
+		y: Number(match[2]),
+	}));
 	if (!points.length) return { x: 0, y: 0 };
 	const x = points.reduce((sum, point) => sum + point.x - cx, 0) / points.length;
 	const y = points.reduce((sum, point) => sum + point.y - cy, 0) / points.length;
 	const length = Math.hypot(x, y);
-	return length > 1e-8 ? { x: x / length * distance, y: y / length * distance } : { x: 0, y: 0 };
+	return length > 1e-8 ? { x: (x / length) * distance, y: (y / length) * distance } : { x: 0, y: 0 };
 }
 
 export function orbMotion(key: string, shardIndex: number) {
 	const seed = hashKey(key);
 	return {
-		rotationSeconds: 60 + ((seed % 61 + shardIndex * 17) % 61),
+		rotationSeconds: 60 + (((seed % 61) + shardIndex * 17) % 61),
 		direction: ((seed >>> 8) + shardIndex) % 2 === 0 ? "normal" : "reverse",
 		glowSeconds: 16 + (seed % 8001) / 1000,
-		glowOffsetSeconds: ((seed >>> 8) % 10000) / 10000 * (16 + (seed % 8001) / 1000),
+		glowOffsetSeconds: (((seed >>> 8) % 10000) / 10000) * (16 + (seed % 8001) / 1000),
 	};
 }
 
@@ -52,10 +60,10 @@ export const ORB_SUPPORT_DRIFT = 2;
 
 export function orbSupportGeometry(cx: number, cy: number, radius: number) {
 	return Array.from({ length: ORB_SUPPORT_COUNT }, (_, index) => {
-		const angle = index * 360 / ORB_SUPPORT_COUNT;
+		const angle = (index * 360) / ORB_SUPPORT_COUNT;
 		const reach = radius * (0.96 + (index % 5) * 0.01);
 		const point = (degrees: number) => {
-			const radians = degrees * Math.PI / 180;
+			const radians = (degrees * Math.PI) / 180;
 			return `${(cx + Math.cos(radians) * reach).toFixed(6)} ${(cy + Math.sin(radians) * reach).toFixed(6)}`;
 		};
 		return {
@@ -77,8 +85,13 @@ export function animatedOrbSvg(src: string, namespace: string, motionKey: string
 	if (cx === undefined || cy === undefined || radius === undefined) return "";
 
 	// Align the glow center (which differs slightly between templates) with the layout anchor.
-	svg = svg.replace(/<svg\b[^>]*>/, (root) => root.replace(/style="([^"]*)"/, (_, style: string) =>
-		`style="${style};--orb-origin-x:${-Number(cx) * 2.323821467976}px;--orb-origin-y:${-Number(cy) * 2.323821467976}px;"`));
+	svg = svg.replace(/<svg\b[^>]*>/, (root) =>
+		root.replace(
+			/style="([^"]*)"/,
+			(_, style: string) =>
+				`style="${style};--orb-origin-x:${-Number(cx) * 2.323821467976}px;--orb-origin-y:${-Number(cy) * 2.323821467976}px;"`,
+		),
+	);
 
 	// Inline SVGs share a document. Namespace every definition and local reference.
 	const ids = new Map<string, string>();
@@ -93,18 +106,21 @@ export function animatedOrbSvg(src: string, namespace: string, motionKey: string
 	svg = svg.replace(/<path\b[^>]*>/g, (path) => {
 		const motion = orbMotion(motionKey, index++);
 		const style = `transform-box:view-box;transform-origin:${cx}px ${cy}px;--orb-duration:${motion.rotationSeconds}s;--orb-direction:${motion.direction};--orb-offset:0s;`;
-		return path.replace("<path ", '<path class="orb-shard" ')
+		return path
+			.replace("<path ", '<path class="orb-shard" ')
 			.replace(/style="([^"]*)"/, (_, original: string) => `style="${original};${style}"`);
 	});
 	const colors = [...new Set([...svg.matchAll(/<path\b[^>]*\bfill="(#[0-9a-fA-F]{6})"/g)].map((match) => match[1]))];
 	if (colors.length >= 2) {
-		const supports = orbSupportGeometry(Number(cx), Number(cy), Number(radius)).map((shape, shardIndex) => {
-			const motion = orbMotion(motionKey, shardIndex);
-			const phase = (shardIndex * 7.31 + orbMotion(motionKey, 0).glowOffsetSeconds) % motion.rotationSeconds;
-			return `<path class="orb-support" d="${shape.d}" fill="${colors[shardIndex % 2]}" opacity="0.95" style="mix-blend-mode:hard-light;transform-box:view-box;transform-origin:${cx}px ${cy}px;--orb-duration:${motion.rotationSeconds}s;--orb-offset:${phase}s;--orb-drift:${ORB_SUPPORT_DRIFT}deg;--orb-drift-negative:${-ORB_SUPPORT_DRIFT}deg;"/>`;
-		}).join("");
+		const supports = orbSupportGeometry(Number(cx), Number(cy), Number(radius))
+			.map((shape, shardIndex) => {
+				const motion = orbMotion(motionKey, shardIndex);
+				const phase = (shardIndex * 7.31 + orbMotion(motionKey, 0).glowOffsetSeconds) % motion.rotationSeconds;
+				return `<path class="orb-support" d="${shape.d}" fill="${colors[shardIndex % 2]}" opacity="0.95" style="mix-blend-mode:hard-light;transform-box:view-box;transform-origin:${cx}px ${cy}px;--orb-duration:${motion.rotationSeconds}s;--orb-offset:${phase}s;--orb-drift:${ORB_SUPPORT_DRIFT}deg;--orb-drift-negative:${-ORB_SUPPORT_DRIFT}deg;"/>`;
+			})
+			.join("");
 		// Behind the free-moving shards, and below the unchanged central glow.
-		svg = svg.replace(/<path\b/, supports + "<path");
+		svg = svg.replace(/<path\b/, `${supports}<path`);
 	}
 	// Rotate the parent about the original glow center, then translate the unchanged triangle
 	// in that rotating coordinate system. This never scales the triangle or shifts its axis.
@@ -113,23 +129,38 @@ export function animatedOrbSvg(src: string, namespace: string, motionKey: string
 		const support = path.includes('class="orb-support"');
 		const motion = path.match(/\bstyle="([^"]*)"/)?.[1] ?? "";
 		const geometry = path.match(/\bd="([^"]*)"/)?.[1] ?? "";
-		const spread = orbShardSpread(geometry, Number(cx), Number(cy), orbShardSpreadDistance(motionKey, spreadIndex++));
-		const piece = path.replace(/style="[^"]*"/, `style="transform-box:view-box;transform-origin:${cx}px ${cy}px;--orb-spread-x:${spread.x}px;--orb-spread-y:${spread.y}px;"`);
+		const spread = orbShardSpread(
+			geometry,
+			Number(cx),
+			Number(cy),
+			orbShardSpreadDistance(motionKey, spreadIndex++),
+		);
+		const piece = path.replace(
+			/style="[^"]*"/,
+			`style="transform-box:view-box;transform-origin:${cx}px ${cy}px;--orb-spread-x:${spread.x}px;--orb-spread-y:${spread.y}px;"`,
+		);
 		return `<g class="${support ? "orb-support-rotation" : "orb-shard-rotation"}" style="${motion}">${piece}</g>`;
 	});
 	const glow = orbMotion(motionKey, 0);
-	svg = svg.replace(/<circle\b/, `<circle class="orb-glow" style="--orb-duration:${glow.glowSeconds}s;--orb-offset:${glow.glowOffsetSeconds}s;"`);
+	svg = svg.replace(
+		/<circle\b/,
+		`<circle class="orb-glow" style="--orb-duration:${glow.glowSeconds}s;--orb-offset:${glow.glowOffsetSeconds}s;"`,
+	);
 	// The hover gradient has a fully opaque center and bypasses the breathing opacity.
 	// Keep the original gradient and pulse unchanged underneath it.
 	const gradient = svg.match(/<radialGradient\b[\s\S]*?<\/radialGradient>/)?.[0];
 	if (gradient) {
 		const hoverId = `${namespace}-hover-glow`;
-		const hoverGradient = gradient.replace(/\bid="[^"]*"/, `id="${hoverId}"`)
+		const hoverGradient = gradient
+			.replace(/\bid="[^"]*"/, `id="${hoverId}"`)
 			.replace(/<stop\b[^>]*>/, (stop) => stop.replace(/stop-opacity="[^"]*"/, 'stop-opacity="1"'));
 		svg = svg.replace("</defs>", `${hoverGradient}</defs>`);
 		svg = svg.replace(/<circle\b[^>]*\/>/, (circle) => {
-			const hoverCircle = circle.replace(/\sid="[^"]*"/, "").replace('class="orb-glow"', 'class="orb-glow-hover"')
-				.replace(/\sstyle="[^"]*"/, "").replace(/fill="url\(#[^)]*\)"/, `fill="url(#${hoverId})"`);
+			const hoverCircle = circle
+				.replace(/\sid="[^"]*"/, "")
+				.replace('class="orb-glow"', 'class="orb-glow-hover"')
+				.replace(/\sstyle="[^"]*"/, "")
+				.replace(/fill="url\(#[^)]*\)"/, `fill="url(#${hoverId})"`);
 			return `${circle}<g class="orb-glow-boost" style="transform-box:view-box;transform-origin:${cx}px ${cy}px;">${hoverCircle}</g>`;
 		});
 	}

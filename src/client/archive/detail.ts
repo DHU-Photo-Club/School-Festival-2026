@@ -1,21 +1,27 @@
+import type { ArchiveDetail } from "../../shared/archive.ts";
+
 export interface ArchivePhoto {
 	id: string;
-	src?: string;
-	fullSrc?: string;
+	src: string;
+	fullSrc: string;
 	alt: string;
+	creditName: string;
 }
 
 export interface ArchiveDetailData {
 	colorName: string;
-	description: string;
 	photos: ArchivePhoto[];
 }
 
-/** Replace this fixture provider with the archive data source when it is available. */
-export function previewDetail(id: string): ArchiveDetailData {
+export function archiveDetail({ name, photos }: ArchiveDetail): ArchiveDetailData {
 	return {
-		colorName: "カラーネーム",
-		description: "色の説明が入ります。".repeat(12),
-		photos: Array.from({ length: 18 }, (_, index) => ({ id: `${id}-photo-${index + 1}`, alt: `写真 ${index + 1}` })),
+		colorName: name,
+		photos: photos.map(({ id, creditName }, index) => ({
+			id,
+			src: `/photos/${encodeURIComponent(id)}.avif`,
+			fullSrc: `/photos/${encodeURIComponent(id)}.jpg`,
+			alt: `展示写真 ${index + 1}`,
+			creditName,
+		})),
 	};
 }

@@ -1,9 +1,19 @@
 import type { Command } from "./machine.ts";
-import type { Answer, DeviceRole, DisplayState, ExhibitState, PaletteId } from "./types.ts";
+import type { Answer, DeviceRole, DisplayState, ExhibitState, PaletteId, SoundState } from "./types.ts";
 import { PALETTE_IDS } from "./types.ts";
 
-/** クライアントからサーバーへのメッセージ。 */
-export type ClientMessage = { type: "command"; command: Command } | { type: "ping"; clientSentAt: number };
+/**
+ * サウンド用の画面の再生状態。`blocked` はブラウザが音を止めている（画面のクリック待ち）、`loading` は音源の読み込み中、
+ * `playing` は再生中、`degraded` は再生中だが読み込めなかった音源がある。
+ */
+export const AUDIO_STATUSES = ["blocked", "loading", "playing", "degraded"] as const;
+export type AudioStatus = (typeof AUDIO_STATUSES)[number];
+
+/** クライアントからサーバーへのメッセージ。`audio` はサウンド用の画面が再生状態を管理画面へ知らせる。 */
+export type ClientMessage =
+	| { type: "command"; command: Command }
+	| { type: "ping"; clientSentAt: number }
+	| { type: "audio"; status: AudioStatus };
 
 /** サーバーからクライアントへのメッセージ。 */
 export type ServerMessage =
@@ -13,16 +23,18 @@ export type ServerMessage =
 /** 管理画面の端末一覧の一行。接続中のWebSocketごとに一行。 */
 export interface DeviceStatus {
 	role: DeviceRole;
-	/** 展示ディスプレイと写真用の画面番号（1始まり）。診断用iPadは `null`。 */
+	/** 展示ディスプレイと写真用の画面番号（1始まり）。診断用iPadと電球の中継は `null`。 */
 	screen: number | null;
 	/** 最後にメッセージを受信してから15秒以内なら `true`。 */
 	connected: boolean;
 	lastReceivedAt: number;
+	/** サウンド用の画面が最後に知らせた再生状態。サウンド用だけが持ち、まだ届いていなければ `null`。 */
+	audio?: AudioStatus | null;
 }
 
-export type AdminState = Omit<ExhibitState, "answers" | "nickname"> & { devices: DeviceStatus[] };
+export type AdminState = Omit<ExhibitState, "answers" | "nickname" | "archiveNoticeShown"> & { devices: DeviceStatus[] };
 
-export type RoleState = ExhibitState | DisplayState | AdminState;
+export type RoleState = ExhibitState | DisplayState | SoundState | AdminState;
 
 type Json = Record<string, unknown>;
 
@@ -49,14 +61,16 @@ function parseCommand(value: unknown): Command | null {
 	switch (value.name) {
 		case "start":
 		case "back":
-		case "returnToIdle":
+		case "openDoor":
 		case "forceReset":
 		case "clearPreview":
 			return { name: value.name };
 		case "continue":
 			// 長さと文字の検証は状態遷移で行い、不正なら現在状態を送り直して確定待ちを解除させる。
 			if (typeof value.nickname !== "string" || value.nickname.length > MAX_RAW_NICKNAME) return null;
-			return { name: "continue", nickname: value.nickname };
+			return value.archiveNoticeShown === true
+				? { name: "continue", nickname: value.nickname, archiveNoticeShown: true }
+				: { name: "continue", nickname: value.nickname };
 		case "answer":
 			if (!isId(value.questionId) || !isAnswer(value.answer)) return null;
 			// 2Dマップの位置は x と y だけを受け取る。
@@ -95,6 +109,9 @@ export function parseClientMessage(raw: string): ClientMessage | null {
 		case "ping":
 			if (typeof data.clientSentAt !== "number" || !Number.isFinite(data.clientSentAt)) return null;
 			return { type: "ping", clientSentAt: data.clientSentAt };
+		case "audio":
+			if (!AUDIO_STATUSES.includes(data.status as AudioStatus)) return null;
+			return { type: "audio", status: data.status as AudioStatus };
 		default:
 			return null;
 	}
@@ -106,12 +123,22 @@ export function toDisplayState(state: ExhibitState): DisplayState {
 		sessionId: state.sessionId,
 		phase: state.phase,
 		sequenceId: state.sequenceId,
+		questionIndex: state.questionIndex ?? null,
 		result: state.result
 			? { name: state.result.name, colors: state.result.colors, photoIds: state.result.photoIds }
 			: null,
 		previewColorId: state.previewColorId,
 		phaseStartedAt: state.phaseStartedAt,
 		phaseEndsAt: state.phaseEndsAt,
+		// この項目を持たない保存済みの状態は、波紋を出さない。
+		answeredAt: state.answeredAt ?? null,
+		// この項目を持たない保存済みの状態は、扉を出さない。
+		doorOpenedAt: state.doorOpenedAt ?? null,
 		revision: state.revision,
 	};
+}
+
+/** サウンド用の画面へ配信する範囲。展示ディスプレイと同じ範囲に質問の番号を加える。 */
+export function toSoundState(state: ExhibitState): SoundState {
+	return { ...toDisplayState(state), questionIndex: state.questionIndex };
 }

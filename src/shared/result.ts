@@ -18,7 +18,7 @@ export interface ColorOutput {
 	relationship: string;
 }
 
-/** 写真選定の段階（refs/handoff 実装仕様書7.2節）。1: 色と内容、2: 色だけ、3: 内容だけ。 */
+/** 写真選定の根拠。1: 色と内容、2: 色だけ。3（内容だけ）は過去の記録の読み込み用に残す。 */
 export type PhotoTier = 1 | 2 | 3;
 
 /** 選んだ写真一枚と、その根拠（refs/handoff examples/photo-selection.json）。 */
@@ -53,8 +53,6 @@ export interface ResultRecord {
 	createdAt: number;
 	questionVersion: string;
 	paletteVersion: string;
-	colorPromptVersion: string;
-	photoPromptVersion: string;
 	model: string;
 	answers: Readonly<Record<QuestionId, Answer>>;
 	color: ColorOutput;
@@ -71,6 +69,11 @@ export interface PublicResult {
 	colors: readonly [{ id: PaletteId; reason: string }, { id: PaletteId; reason: string }];
 	/** 選んだ写真のうち、配布を許可した写真のID。 */
 	photoIds: readonly string[];
+}
+
+/** 会場サーバーからだけ送る、アーカイブの掲載情報を含むアップロード。 */
+export interface ResultUpload extends PublicResult {
+	archive?: { id: string; nickname: string; createdAt: number };
 }
 
 /** 結果IDの形式。推測されにくいよう、16桁の16進数にする。 */

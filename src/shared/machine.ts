@@ -13,26 +13,23 @@ import type {
 	SessionResult,
 } from "./types.ts";
 
-/** `judging` の最短の長さ（仕様書8.2節）。AIの選定が早く終わっても、暗転をこの時間は見せる。 */
-export const JUDGING_MS = 2_000;
+/** `judging` の最短の長さ（仕様書8.2節）。AIの選定が早く終わっても、色を選んでいる演出としてこの時間（10秒）は待たせる。 */
+export const JUDGING_MS = 10_000;
 /** `judging` の最長の長さの既定値。AIの選定に使う時間の上限（`src/data/ai.ts` の `judgingMaxMs`）を渡す。 */
 export const DEFAULT_JUDGING_MAX_MS = 30_000;
 /**
  * `judging` を早めに終えるとき、終了時刻を少なくともこの時間だけ先にする。全画面へ新しい
- * `phaseEndsAt` が届いてから同時に結果へ切り替えるため。
+ * `phaseEndsAt` が届いてから同時に結果へ切り替えるため。展示ディスプレイの破片が二色へ色づく時間
+ * （`src/shared/motion.ts` の `SHARD_TINT_MS`）もこの値に合わせる。
  */
 export const SETTLE_MARGIN_MS = 800;
-/** `result` の長さ（仕様書5章）。 */
-export const RESULT_MS = 60_000;
-/** `intro` と `question` で操作がないまま `idle` へ戻すまでの時間（仕様書8.2節）。 */
-export const INACTIVITY_MS = 5 * 60_000;
 
 export type Command =
 	| { name: "start" }
-	| { name: "continue"; nickname: string }
+	| { name: "continue"; nickname: string; archiveNoticeShown?: boolean }
 	| { name: "answer"; questionId: string; answer: Answer }
 	| { name: "back" }
-	| { name: "returnToIdle" }
+	| { name: "openDoor" }
 	| { name: "setAccepting"; accepting: boolean }
 	| { name: "forceReset" }
 	| { name: "previewColor"; colorId: PaletteId }
@@ -42,10 +39,12 @@ export type CommandName = Command["name"];
 
 /** 役割ごとに許可するコマンド（仕様書8.3節）。 */
 export const ROLE_COMMANDS: Readonly<Record<Role, readonly CommandName[]>> = {
-	controller: ["start", "continue", "answer", "back", "returnToIdle"],
+	controller: ["start", "continue", "answer", "back", "openDoor"],
 	admin: ["setAccepting", "forceReset", "previewColor", "clearPreview"],
 	display: [],
 	photo: [],
+	light: [],
+	sound: [],
 };
 
 export interface MachineContext {
@@ -68,7 +67,7 @@ export type CommandOutcome =
 	  }
 	| { ok: false; code: RejectCode };
 
-/** Durable Objectを初めて作成したときの状態（仕様書8.1節）。 */
+/** 保存した状態がないときの初期状態（仕様書8.1節）。 */
 export function initialState(now: number): ExhibitState {
 	return {
 		sessionId: null,
@@ -82,6 +81,8 @@ export function initialState(now: number): ExhibitState {
 		previewColorId: null,
 		phaseStartedAt: now,
 		phaseEndsAt: null,
+		answeredAt: null,
+		doorOpenedAt: null,
 		revision: 0,
 		accepting: true,
 	};
@@ -115,6 +116,7 @@ function toIdle(state: ExhibitState, at: number): ExhibitState {
 		sessionId: null,
 		phase: "idle",
 		nickname: null,
+		archiveNoticeShown: false,
 		sequenceId: null,
 		questionIndex: null,
 		answers: {},
@@ -123,6 +125,8 @@ function toIdle(state: ExhibitState, at: number): ExhibitState {
 		previewColorId: null,
 		phaseStartedAt: at,
 		phaseEndsAt: null,
+		answeredAt: null,
+		doorOpenedAt: null,
 		revision: state.revision + 1,
 	};
 }
@@ -138,7 +142,7 @@ function toFailedQuestion(state: ExhibitState, at: number): ExhibitState {
 		result: null,
 		judgeFailed: true,
 		phaseStartedAt: at,
-		phaseEndsAt: at + INACTIVITY_MS,
+		phaseEndsAt: null,
 		revision: state.revision + 1,
 	};
 }
@@ -150,7 +154,7 @@ function enterTarget(target: SequenceTarget, at: number): Partial<ExhibitState> 
 		sequenceId: null,
 		questionIndex: target === "question" ? 0 : null,
 		phaseStartedAt: at,
-		phaseEndsAt: at + INACTIVITY_MS,
+		phaseEndsAt: null,
 	};
 }
 
@@ -193,7 +197,11 @@ export function applyCommand(state: ExhibitState, command: Command, context: Mac
 			if (state.phase !== "intro") return reject("INVALID_PHASE");
 			const nickname = normalizeNickname(command.nickname);
 			if (nickname === null) return reject("INVALID_NICKNAME");
-			return accept({ nickname, ...enterWithSequence("question", now, context.sequences) });
+			return accept({
+				nickname,
+				archiveNoticeShown: command.archiveNoticeShown === true,
+				...enterWithSequence("question", now, context.sequences),
+			});
 		}
 		case "answer": {
 			if (state.phase !== "question" || state.questionIndex === null) return reject("INVALID_PHASE");
@@ -204,9 +212,9 @@ export function applyCommand(state: ExhibitState, command: Command, context: Mac
 			if (state.questionIndex < context.questions.length - 1) {
 				return accept({
 					answers,
+					answeredAt: now,
 					judgeFailed: false,
 					questionIndex: state.questionIndex + 1,
-					phaseEndsAt: now + INACTIVITY_MS,
 				});
 			}
 			// 最終問でも未回答の質問が残っていれば（質問定義の変更で回答を除いた場合）、その質問へ戻す。
@@ -216,15 +224,16 @@ export function applyCommand(state: ExhibitState, command: Command, context: Mac
 			if (missing !== -1) {
 				return accept({
 					answers,
+					answeredAt: now,
 					judgeFailed: false,
 					questionIndex: missing,
-					phaseEndsAt: now + INACTIVITY_MS,
 				});
 			}
 			// 回答はAIの選定が終わるまで保持する。失敗したら最終問へ戻すため、`questionIndex` も残す。
 			const judging = accept({
 				phase: "judging",
 				answers,
+				answeredAt: now,
 				result: null,
 				judgeFailed: false,
 				phaseStartedAt: now,
@@ -239,11 +248,11 @@ export function applyCommand(state: ExhibitState, command: Command, context: Mac
 			return accept({
 				questionIndex: state.questionIndex - 1,
 				judgeFailed: false,
-				phaseEndsAt: now + INACTIVITY_MS,
 			});
-		case "returnToIdle":
-			if (state.phase !== "result") return reject("INVALID_PHASE");
-			return { ok: true, state: toIdle(state, now) };
+		case "openDoor":
+			// 扉は一回の結果で一度だけ開く。
+			if (state.phase !== "result" || (state.doorOpenedAt ?? null) !== null) return reject("INVALID_PHASE");
+			return accept({ doorOpenedAt: now });
 		case "setAccepting":
 			return accept({ accepting: command.accepting });
 		case "forceReset":
@@ -276,35 +285,31 @@ export function settleJudging(
 }
 
 /**
- * 期限を過ぎた状態を順に進める（仕様書8.2節）。遷移先の開始時刻は実行時刻ではなく期限の時刻とする。
- * `sequence` は再生を終えたら `before` の段階へ進む。シーケンスの定義が見つからなければ `idle` へ戻す。
+ * 期限を過ぎた `sequence` と `judging` を進める（仕様書8.2節）。遷移先の開始時刻は期限の時刻とする。
+ * `sequence` の定義が削除されていた場合は、ニックネームの入力状況から遷移先を決める。
  * `judging` は結果があれば `result` へ進み、なければ（AIの選定が時間切れ）最終問へ戻す。
- * 期限内なら同じ状態オブジェクトを返す。
  */
 export function advanceDeadlines(state: ExhibitState, now: number, sequences: readonly Sequence[]): ExhibitState {
-	let current = state;
-	while (current.phaseEndsAt !== null && now >= current.phaseEndsAt) {
-		const deadline = current.phaseEndsAt;
-		if (current.phase === "judging") {
-			current = current.result
-				? {
-						...current,
-						phase: "result",
-						questionIndex: null,
-						answers: {},
-						phaseStartedAt: deadline,
-						phaseEndsAt: deadline + RESULT_MS,
-						revision: current.revision + 1,
-					}
-				: toFailedQuestion(current, deadline);
-		} else if (current.phase === "sequence") {
-			const sequence = findSequence(sequences, current.sequenceId);
-			current = sequence
-				? { ...current, ...enterTarget(sequence.before, deadline), revision: current.revision + 1 }
-				: toIdle(current, deadline);
-		} else {
-			current = toIdle(current, deadline);
-		}
+	const deadline = state.phaseEndsAt;
+	if (deadline === null) return state;
+	if (state.phase !== "sequence" && state.phase !== "judging") {
+		// 保存済みのセッションに残っている旧版の自動リセット期限を解除する。
+		return { ...state, phaseEndsAt: null, revision: state.revision + 1 };
 	}
-	return current;
+	if (now < deadline) return state;
+	if (state.phase === "sequence") {
+		const sequence = findSequence(sequences, state.sequenceId);
+		const target = sequence?.before ?? (state.nickname === null ? "intro" : "question");
+		return { ...state, ...enterTarget(target, deadline), revision: state.revision + 1 };
+	}
+	if (!state.result) return toFailedQuestion(state, deadline);
+	return {
+		...state,
+		phase: "result",
+		questionIndex: null,
+		answers: {},
+		phaseStartedAt: deadline,
+		phaseEndsAt: null,
+		revision: state.revision + 1,
+	};
 }

@@ -1,8 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import { createPreviewEntries } from "../../src/client/archive/entries.ts";
+import { archiveEntries } from "../../src/client/archive/entries.ts";
 import { animatedOrbSvg, orbDrift, orbElapsedSeconds, orbMotion, orbShardSpread, orbShardSpreadDistance, watchOrbActivity, orbSupportGeometry, ORB_SUPPORT_COUNT, ORB_SUPPORT_HALF_ANGLE, ORB_SUPPORT_DRIFT } from "../../src/client/archive/orb-motion.ts";
 
-const entries = createPreviewEntries(50, () => 0.25);
+const entries = archiveEntries(Array.from({ length: 50 }, (_, index) => ({
+	id: `preview-${index + 1}`,
+	nickname: `テスト ${index + 1}`,
+	colors: ["sky", "jade"],
+	orbShape: index % 5,
+})));
 const paths = (svg: string) => [...svg.matchAll(/<path\b[^>]*>/g)].map((match) => match[0]);
 const originalPaths = (svg: string) => paths(svg).filter((path) => !path.includes('class="orb-support"'));
 const geometry = (svg: string) => originalPaths(svg).map((path) => path.match(/\bd="([^"]*)"/)?.[1]);

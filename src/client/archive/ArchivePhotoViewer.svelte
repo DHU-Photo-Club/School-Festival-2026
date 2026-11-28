@@ -90,6 +90,7 @@
 			{/if}
 			</div>
 		</div>
+		<p class="credit">© {photo.creditName}</p>
 		<div class="navigation" role="group" aria-label="写真の切り替え">
 			<button type="button" aria-label="前の写真" disabled={index <= 0} onclick={() => navigate(-1)}><img src="/archive/figma/photo/8c611.svg" alt="" /></button>
 			<button type="button" aria-label="次の写真" disabled={index >= photos.length - 1} onclick={() => navigate(1)}><img src="/archive/figma/photo/3747a.svg" alt="" /></button>
@@ -111,6 +112,7 @@
 	.image-transform { width:100%; height:100%; transform-origin:center; }
 	.full-photo { -webkit-user-drag:none; display:block; width:100%; height:100%; object-fit:contain; }
 	.placeholder { width:100%; height:100%; }
+	.credit { margin:10px 0 0; text-align:center; font-size:13px; color:#ccc; overflow-wrap:anywhere; }
 	.navigation { display:flex; justify-content:center; gap:9px; margin-top:20px; }
 	.navigation button { width:44px; height:44px; background:transparent; border-radius:6px; }
 	.screen-reader { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
