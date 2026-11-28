@@ -281,7 +281,6 @@
 	<button type="button" aria-label="初期位置に戻す" onclick={reset}><span class="ui-label" use:uiIntro.part={{ group: "camera", layer: 1, item: 1 }}>{Math.round(pose.scale * 100)}%</span></button>
 	<button type="button" aria-label="拡大" onclick={() => zoomBy(1.25)} disabled={pose.scale >= MAX_SCALE}><span class="ui-label" use:uiIntro.part={{ group: "camera", layer: 1, item: 2 }}>＋</span></button>
 </div>
-{#if entries.length === 0}<p class="empty" role="status">該当するニックネームが見つかりません</p>{/if}
 
 <style>
 	.scatter-viewport { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
@@ -326,5 +325,4 @@
 	@media (prefers-reduced-motion: reduce) {
 		button { transition: none; }
 	}
-	.empty { position: absolute; top: 62%; left: 20px; right: 20px; text-align: center; pointer-events: none; font: 13px sans-serif; color: #999; }
 </style>
