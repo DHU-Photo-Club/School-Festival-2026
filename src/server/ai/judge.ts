@@ -112,16 +112,18 @@ export function createJudge(options: JudgeOptions): Judge {
 			signal,
 		);
 		if (photoReply && photoReply.dropped > 0) log(`写真の選定で使えない項目を${photoReply.dropped}件除きました`);
+		const id = options.newResultId();
 		const photos = selectPhotos({
 			photos: options.photos,
 			colors: colorIds,
 			contentMatches: photoReply?.matches ?? null,
 			count: PHOTO_POLICY.sessionPhotoCount,
 			policyVersion: PHOTO_POLICY.version,
+			shuffleSeed: id,
 		});
 		return {
 			schemaVersion: "color-result-v1",
-			id: options.newResultId(),
+			id,
 			createdAt: options.now(),
 			questionVersion: options.questionVersion,
 			paletteVersion: options.palette.version,

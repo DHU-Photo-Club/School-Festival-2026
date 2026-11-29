@@ -28,7 +28,7 @@ export const COLOR_OUTPUT_LIMITS = {
 
 /** 写真選定の方針。診断結果の二色との一致を必須とする。 */
 export const PHOTO_POLICY = {
-	version: "photo-policy-v2-color",
+	version: "photo-policy-v3-shuffle",
 	/** 一回の体験で選ぶ写真の枚数（暫定値）。色が合う写真が足りなければ不足数を記録する。 */
 	sessionPhotoCount: 10,
 	/** 色が合わず内容だけ合う写真は選ばない。 */

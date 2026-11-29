@@ -1,3 +1,4 @@
+import { shuffleWithSeed } from "./assignment.ts";
 import type { PhotoPick, PhotoSelection } from "./result.ts";
 import type { PaletteId, Photo, QuestionId } from "./types.ts";
 
@@ -30,6 +31,7 @@ export function colorMatch(photo: Photo, colors: readonly PaletteId[]): PhotoPic
  * 診断結果の二色に合う写真だけを選ぶ。
  * - 全体の色（overall）が合う写真を、部分の色（partial）だけ合う写真より優先する。
  * - 色の一致度が同じ場合だけ、内容も合う写真を優先し、その中ではAIの判定順を使う。
+ * - 診断IDを種にして、同順位の候補を診断ごとにシャッフルする。
  * - 内容だけ合う写真や、色タグがない写真では不足枚数を埋めない。
  * - `tier` は根拠の記録に使う（1: 色と内容、2: 色だけ）。段階3は過去の記録にだけ残る。
  * - `contentMatches` が `null`（AIの写真選定に失敗）でも、色の条件は変えない。
@@ -41,8 +43,9 @@ export function selectPhotos(input: {
 	contentMatches: readonly ContentMatch[] | null;
 	count: number;
 	policyVersion: string;
+	shuffleSeed?: string;
 }): PhotoSelection {
-	const { photos, colors, contentMatches, count } = input;
+	const { photos, colors, contentMatches, count, shuffleSeed } = input;
 	const byId = new Map(photos.map((photo) => [photo.id, photo]));
 	const content = new Map<string, ContentMatch>();
 	for (const match of contentMatches ?? []) {
@@ -61,8 +64,10 @@ export function selectPhotos(input: {
 					: { questionIds: match.questionIds, matchedTags: match.matchedTags, reason: match.reason },
 		};
 	};
-	const selected = photos
-		.filter((photo) => colorMatch(photo, colors) !== null)
+	const matching = photos.filter((photo) => colorMatch(photo, colors) !== null);
+	// 安定ソートなので、同順位の写真はここで決まった順を維持する。
+	const candidates = shuffleSeed === undefined ? matching : shuffleWithSeed(matching, shuffleSeed);
+	const selected = candidates
 		.sort(
 			(a, b) =>
 				Number(colorMatch(a, colors)?.kind === "partial") - Number(colorMatch(b, colors)?.kind === "partial") ||
