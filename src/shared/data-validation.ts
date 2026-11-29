@@ -134,8 +134,8 @@ export function validateExhibitData(input: {
 			errors.push(`${label} に空のタグがあります`);
 		// 内容タグも雰囲気タグもない写真（画素から色だけを計算した写真）は、説明も空でよい。
 		if (!filled(photo.description) && hasContent(photo)) errors.push(`${label} の説明がありません`);
-		if (photo.shareAllowed && !photo.creditName)
-			errors.push(`${label} は配布を許可していますが creditName がありません`);
+		if (photo.creditName !== null && !filled(photo.creditName))
+			errors.push(`${label} のクレジットは作者名または null にします`);
 	}
 
 	const questionIds = questions.map((question) => question.id);

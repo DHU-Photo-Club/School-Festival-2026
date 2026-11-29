@@ -132,13 +132,13 @@ describe("展示データ", () => {
 		]);
 	});
 
-	it("写真IDの重複と形式違反、パレットにない色タグ、配布許可とクレジットの矛盾を検出する", () => {
+	it("写真IDの重複と形式違反、パレットにない色タグ、空白のクレジットを検出する", () => {
 		const photos = [
 			...PHOTOS,
 			{ ...PHOTOS[0] },
 			{ ...PHOTOS[1], id: "Bad_ID" },
 			{ ...PHOTOS[2], id: "photo-x", colorTags: { overall: ["pink" as never], partial: [] } },
-			{ ...PHOTOS[3], id: "photo-y", shareAllowed: true, creditName: null },
+			{ ...PHOTOS[3], id: "photo-y", shareAllowed: true, creditName: " " },
 			{ ...PHOTOS[4], id: "photo-z", width: 0, description: " " },
 		];
 		const errors = validateExhibitData({ ...data, photos });
@@ -147,7 +147,7 @@ describe("展示データ", () => {
 				`写真ID ${PHOTOS[0].id} が重複しています`,
 				"写真ID Bad_ID の形式が不正です",
 				"写真 photo-x の色タグ pink はパレットにありません",
-				"写真 photo-y は配布を許可していますが creditName がありません",
+				"写真 photo-y のクレジットは作者名または null にします",
 				"写真 photo-z の寸法は正の整数にします",
 				"写真 photo-z の説明がありません",
 			]),

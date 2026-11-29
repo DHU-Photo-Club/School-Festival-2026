@@ -89,15 +89,17 @@ onMount(() => {
 							onstatus={(next) => (failedPhotos = { ...failedPhotos, [photo.id]: next === "failed" })}
 						/>
 					</div>
-					<figcaption>
-						{#if photo.creditUrl}
-							<a href={photo.creditUrl} rel="noopener noreferrer" style:color={foregroundColor(colors[0])}
-								>© {photo.creditName}</a
-							>
-						{:else}
-							© {photo.creditName}
-						{/if}
-					</figcaption>
+					{#if photo.creditName}
+						<figcaption>
+							{#if photo.creditUrl}
+								<a href={photo.creditUrl} rel="noopener noreferrer" style:color={foregroundColor(colors[0])}
+									>© {photo.creditName}</a
+								>
+							{:else}
+								© {photo.creditName}
+							{/if}
+						</figcaption>
+					{/if}
 				</figure>
 			{/if}
 		{/each}

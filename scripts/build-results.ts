@@ -1,11 +1,12 @@
 // 結果ページのWorkerへ載せる静的ファイルを、`pnpm build` の成果物（dist/）から dist-results/ へ集める（仕様書10章）。
 // 写真は配布を許可したもの（`shareAllowed: true`）だけを載せ、それ以外の写真を施設回線の外へ出さない。
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { PHOTOS } from "../src/data/photos.ts";
 import { ROOT } from "../src/server/config.ts";
 
-const DIST = join(ROOT, "dist");
+// 稼働中の会場サーバーを更新するときは、別のディレクトリに作った会場ビルドを指定できる。
+const DIST = process.argv[2] ? resolve(process.argv[2]) : join(ROOT, "dist");
 const OUT = join(ROOT, "dist-results");
 
 if (!existsSync(join(DIST, "index.html"))) {

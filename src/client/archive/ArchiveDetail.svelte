@@ -81,7 +81,7 @@
 				<button class="photo-button" type="button" aria-label={`${photo.alt}の詳細を開く`} onclick={() => { selectedPhotoId = photo.id; }}>
 					<img class="photo" src={photo.src} alt={photo.alt} loading="lazy" />
 				</button>
-				<figcaption>© {photo.creditName}</figcaption>
+				{#if photo.creditName}<figcaption>© {photo.creditName}</figcaption>{/if}
 			</figure>
 		{:else}
 			<p class="no-photos">公開できる写真はありません</p>

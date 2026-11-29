@@ -8,6 +8,7 @@ import { orbShapeIndex } from "../../src/shared/archive.ts";
 vi.mock("../../src/data/photos.ts", () => ({
 	PHOTOS: [
 		{ id: "approved-photo", shareAllowed: true, creditName: "撮影テスト" },
+		{ id: "approved-without-credit", shareAllowed: true, creditName: null },
 		{ id: "private-photo", shareAllowed: false, creditName: "撮影テスト" },
 	],
 }));
@@ -16,6 +17,8 @@ const ID = "0123456789abcdef";
 const ARCHIVE_ID = "2c61c8ce9b4c4d7ebbb54fc335a75455";
 const shared = PHOTOS.find((photo) => photo.shareAllowed);
 const unshared = PHOTOS.find((photo) => !photo.shareAllowed);
+const shareable = PHOTOS.filter((photo) => photo.shareAllowed);
+const shareableIds = shareable.map((photo) => photo.id);
 
 const body = (overrides: Record<string, unknown> = {}) => ({
 	id: ID,
@@ -27,7 +30,7 @@ const body = (overrides: Record<string, unknown> = {}) => ({
 		{ id: "sky", reason: "空" },
 		{ id: "jade", reason: "水" },
 	],
-	photoIds: [shared?.id, unshared?.id].filter(Boolean),
+	photoIds: [...shareableIds, unshared?.id].filter(Boolean),
 	...overrides,
 });
 
@@ -66,7 +69,7 @@ const put = (token: string, data: unknown, id = ID) =>
 describe("結果ページのWorker", () => {
 	it("配布を許可していない写真と余分な項目を捨てる", () => {
 		const parsed = parsePublicResult(body({ answers: { q1: 1 } }), ID);
-		expect(parsed?.photoIds).toEqual([shared?.id]);
+		expect(parsed?.photoIds).toEqual(shareableIds);
 		expect(parsed).not.toHaveProperty("answers");
 		expect(parsePublicResult(body({ id: "ffffffffffffffff" }), ID)).toBeNull();
 		expect(
@@ -102,7 +105,7 @@ describe("結果ページのWorker", () => {
 
 		const data = await call(new Request(`https://w.example/result/${ID}/data`), env);
 		expect(data.headers.get("cache-control")).toBe("no-store");
-		expect(await data.json()).toMatchObject({ id: ID, name: "朝の湖", photoIds: [shared?.id] });
+		expect(await data.json()).toMatchObject({ id: ID, name: "朝の湖", photoIds: shareableIds });
 
 		const page = await call(new Request(`https://w.example/result/${ID}`), env);
 		expect(page.status).toBe(200);
@@ -149,10 +152,11 @@ describe("結果ページのWorker", () => {
 		expect(await list.json()).toEqual([{ id: ARCHIVE_ID, nickname: "すず", colors: ["sky", "jade"], orbShape: orbShapeIndex(ID) }]);
 		expect(await (await archive(`/api/archive/${ARCHIVE_ID}`)).json()).toEqual({
 			name: "朝の湖",
-			photos: [{ id: shared?.id, creditName: shared?.creditName }],
+			photos: shareable.map(({ id, creditName }) => ({ id, creditName })),
 		});
 		expect((await archive(`/api/archive/${ID}`)).status).toBe(404);
 		expect((await archive(`/photos/${shared?.id}.avif`)).status).toBe(200);
+		expect((await archive("/photos/approved-without-credit.jpg")).status).toBe(200);
 		expect((await archive(`/photos/${unshared?.id}.avif`)).status).toBe(404);
 		expect(await (await call(new Request(`https://w.example/result/${ID}/data`), env)).json()).not.toHaveProperty("archive");
 		expect((await call(new Request("https://w.example/api/archive"), env)).status).toBe(404);

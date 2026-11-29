@@ -44,7 +44,8 @@ test("結果ページ: 保存した色名、二色、読み取り、配布を許
 	// 配布を許可していない写真は、選ばれていても結果ページに出さない。
 	for (const id of STUB_RESULT.photoIds.filter((id) => !sharedPhotos.some((photo) => photo?.id === id)))
 		await expect(page.locator(`img[data-photo-id="${id}"]`)).toHaveCount(0);
-	if (sharedPhotos.length) await expect(page.locator("figcaption").first()).toHaveText(`© ${sharedPhotos[0]?.creditName}`);
+	const credits = sharedPhotos.flatMap((photo) => (photo?.creditName ? [`© ${photo.creditName}`] : []));
+	await expect(page.locator("figcaption")).toHaveText(credits);
 	await expect(page.getByText("あなた色写真展")).toBeVisible();
 });
 

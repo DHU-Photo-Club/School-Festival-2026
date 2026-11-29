@@ -12,7 +12,7 @@ export interface ArchiveSummary {
 
 export interface ArchivePhoto {
 	id: string;
-	creditName: string;
+	creditName: string | null;
 }
 
 export interface ArchiveDetail {
