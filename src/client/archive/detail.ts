@@ -5,7 +5,7 @@ export interface ArchivePhoto {
 	src: string;
 	fullSrc: string;
 	alt: string;
-	creditName: string;
+	creditName: string | null;
 }
 
 export interface ArchiveDetailData {

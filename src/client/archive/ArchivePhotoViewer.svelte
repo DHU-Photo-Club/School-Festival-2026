@@ -90,7 +90,7 @@
 			{/if}
 			</div>
 		</div>
-		<p class="credit">© {photo.creditName}</p>
+		{#if photo.creditName}<p class="credit">© {photo.creditName}</p>{/if}
 		<div class="navigation" role="group" aria-label="写真の切り替え">
 			<button type="button" aria-label="前の写真" disabled={index <= 0} onclick={() => navigate(-1)}><img src="/archive/figma/photo/8c611.svg" alt="" /></button>
 			<button type="button" aria-label="次の写真" disabled={index >= photos.length - 1} onclick={() => navigate(1)}><img src="/archive/figma/photo/3747a.svg" alt="" /></button>

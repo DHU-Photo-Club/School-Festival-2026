@@ -7,7 +7,7 @@ import type { ResultsEnv } from "./handler.ts";
 
 const PREFIX = "archive:";
 const NO_STORE = { "Cache-Control": "no-store" };
-const PHOTOS_BY_ID = new Map(PHOTOS.filter((photo) => photo.shareAllowed && photo.creditName).map((photo) => [photo.id, photo]));
+const PHOTOS_BY_ID = new Map(PHOTOS.filter((photo) => photo.shareAllowed).map((photo) => [photo.id, photo]));
 
 type ArchiveMetadata = Omit<ArchiveSummary, "id"> & { createdAt: number };
 type StoredDetail = { name: string; photoIds: readonly string[] };
@@ -74,8 +74,8 @@ export async function readArchive(request: Request, env: ResultsEnv): Promise<Re
 			if (raw) {
 				const { name, photoIds } = JSON.parse(raw) as StoredDetail;
 				const photos = [...new Set(photoIds)].flatMap((photoId) => {
-					const creditName = PHOTOS_BY_ID.get(photoId)?.creditName;
-					return creditName ? [{ id: photoId, creditName }] : [];
+					const photo = PHOTOS_BY_ID.get(photoId);
+					return photo ? [{ id: photo.id, creditName: photo.creditName }] : [];
 				});
 				return Response.json({ name, photos } satisfies ArchiveDetail, { headers: NO_STORE });
 			}

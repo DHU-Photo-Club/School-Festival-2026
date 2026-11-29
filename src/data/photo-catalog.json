@@ -4,8 +4,8 @@
 		"source": "_SDI1218-3.jpg",
 		"width": 1361,
 		"height": 2048,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [
 				"orange"
@@ -34,8 +34,8 @@
 		"source": "_SDI0743.jpg",
 		"width": 2048,
 		"height": 2048,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [],
 			"partial": [
@@ -63,8 +63,8 @@
 		"source": "_SDI1092-2.jpg",
 		"width": 2048,
 		"height": 2048,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [
 				"gold",
@@ -94,8 +94,8 @@
 		"source": "_SDI0225.jpg",
 		"width": 2048,
 		"height": 1361,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [
 				"leaf"
@@ -125,8 +125,8 @@
 		"source": "_SDI0776.jpg",
 		"width": 1360,
 		"height": 2048,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [
 				"forest"
@@ -154,8 +154,8 @@
 		"source": "_SDI0565-2.jpg",
 		"width": 2048,
 		"height": 878,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [
 				"sky"
@@ -186,8 +186,8 @@
 		"source": "_SDI1091.jpg",
 		"width": 2048,
 		"height": 2048,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [
 				"sky"
@@ -216,8 +216,8 @@
 		"source": "_SDI1195-3.jpg",
 		"width": 1361,
 		"height": 2048,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [
 				"jade"
@@ -248,8 +248,8 @@
 		"source": "_SDI1134-2.jpg",
 		"width": 2048,
 		"height": 2048,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [],
 			"partial": [
@@ -275,8 +275,8 @@
 		"source": "_SDI1031-2.jpg",
 		"width": 2048,
 		"height": 2048,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [],
 			"partial": []
@@ -301,8 +301,8 @@
 		"source": "_SDI1163-3.jpg",
 		"width": 1361,
 		"height": 2048,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [
 				"jade",
@@ -333,8 +333,8 @@
 		"source": "_SDI1070-2.jpg",
 		"width": 1361,
 		"height": 2048,
-		"shareAllowed": false,
-		"creditName": "撮影者名（仮）",
+		"shareAllowed": true,
+		"creditName": null,
 		"colorTags": {
 			"overall": [],
 			"partial": [
@@ -362,7 +362,7 @@
 		"source": "01021423 - 倉田侑季乃.jpeg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "倉田侑季乃",
 		"colorTags": {
 			"overall": [
@@ -385,7 +385,7 @@
 		"source": "01021730 - 倉田侑季乃.jpeg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "倉田侑季乃",
 		"colorTags": {
 			"overall": [
@@ -405,7 +405,7 @@
 		"source": "01032479 - 倉田侑季乃.jpeg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "倉田侑季乃",
 		"colorTags": {
 			"overall": [],
@@ -426,7 +426,7 @@
 		"source": "1795434696635 - 澤田隼.jpg",
 		"width": 3840,
 		"height": 2892,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "澤田隼",
 		"colorTags": {
 			"overall": [],
@@ -445,7 +445,7 @@
 		"source": "1795435067113 - 澤田隼.jpg",
 		"width": 3457,
 		"height": 1945,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "澤田隼",
 		"colorTags": {
 			"overall": [
@@ -468,7 +468,7 @@
 		"source": "1795738433752 - 石井結菜.jpg",
 		"width": 1045,
 		"height": 1567,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "石井結菜",
 		"colorTags": {
 			"overall": [],
@@ -488,7 +488,7 @@
 		"source": "DLZX0336 - 鈴木宗和.JPG",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "鈴木宗和",
 		"colorTags": {
 			"overall": [
@@ -509,7 +509,7 @@
 		"source": "DSC01737 - 辻󠄀涼太.jpeg",
 		"width": 1616,
 		"height": 1080,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "辻󠄀涼太",
 		"colorTags": {
 			"overall": [],
@@ -526,7 +526,7 @@
 		"source": "DSC01743 - 辻󠄀涼太.jpeg",
 		"width": 1080,
 		"height": 1616,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "辻󠄀涼太",
 		"colorTags": {
 			"overall": [
@@ -549,7 +549,7 @@
 		"source": "DSC03004 - 溝口結衣.jpeg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "溝口結衣",
 		"colorTags": {
 			"overall": [
@@ -571,7 +571,7 @@
 		"source": "DSC03019 - 溝口結衣.jpeg",
 		"width": 1454,
 		"height": 969,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "溝口結衣",
 		"colorTags": {
 			"overall": [],
@@ -592,7 +592,7 @@
 		"source": "DSC03066 - 溝口結衣.jpeg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "溝口結衣",
 		"colorTags": {
 			"overall": [
@@ -614,7 +614,7 @@
 		"source": "DSC04132 - 溝口結衣.jpeg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "溝口結衣",
 		"colorTags": {
 			"overall": [
@@ -636,7 +636,7 @@
 		"source": "DSC05247 - 溝口結衣.jpeg",
 		"width": 3840,
 		"height": 2652,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "溝口結衣",
 		"colorTags": {
 			"overall": [
@@ -659,7 +659,7 @@
 		"source": "DSC05300 - 溝口結衣.jpeg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "溝口結衣",
 		"colorTags": {
 			"overall": [
@@ -682,7 +682,7 @@
 		"source": "DSC05435 - 溝口結衣.jpeg",
 		"width": 2967,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "溝口結衣",
 		"colorTags": {
 			"overall": [],
@@ -699,7 +699,7 @@
 		"source": "DSCF4879 - 中村瑠璃.jpeg",
 		"width": 1184,
 		"height": 1776,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "中村瑠璃",
 		"colorTags": {
 			"overall": [],
@@ -720,7 +720,7 @@
 		"source": "DSCF4882 - 中村瑠璃.jpeg",
 		"width": 1776,
 		"height": 1184,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "中村瑠璃",
 		"colorTags": {
 			"overall": [
@@ -743,7 +743,7 @@
 		"source": "DSC_3981 - 小林羽矢斗.jpeg",
 		"width": 2555,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "小林羽矢斗",
 		"colorTags": {
 			"overall": [],
@@ -763,7 +763,7 @@
 		"source": "DSC_5144 - 小林羽矢斗.jpeg",
 		"width": 3072,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "小林羽矢斗",
 		"colorTags": {
 			"overall": [],
@@ -784,7 +784,7 @@
 		"source": "DSC_5315 - 小林羽矢斗.jpeg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "小林羽矢斗",
 		"colorTags": {
 			"overall": [],
@@ -805,7 +805,7 @@
 		"source": "DSC_5377 - 小林羽矢斗.jpeg",
 		"width": 2555,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "小林羽矢斗",
 		"colorTags": {
 			"overall": [],
@@ -825,7 +825,7 @@
 		"source": "DSC_5463 - 小林羽矢斗.jpeg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "小林羽矢斗",
 		"colorTags": {
 			"overall": [
@@ -848,7 +848,7 @@
 		"source": "DSC_5542 - 小林羽矢斗.jpeg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "小林羽矢斗",
 		"colorTags": {
 			"overall": [
@@ -871,7 +871,7 @@
 		"source": "DSC_5547 - 小林羽矢斗.jpeg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "小林羽矢斗",
 		"colorTags": {
 			"overall": [
@@ -894,7 +894,7 @@
 		"source": "DSC_5575 - 小林羽矢斗.jpeg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "小林羽矢斗",
 		"colorTags": {
 			"overall": [
@@ -916,7 +916,7 @@
 		"source": "DSC_5578 - 小林羽矢斗.jpeg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "小林羽矢斗",
 		"colorTags": {
 			"overall": [
@@ -939,7 +939,7 @@
 		"source": "DSC_5628 - 小林羽矢斗.jpeg",
 		"width": 3072,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "小林羽矢斗",
 		"colorTags": {
 			"overall": [
@@ -961,7 +961,7 @@
 		"source": "DSC_5812_Original - 深谷美波.jpeg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "深谷美波",
 		"colorTags": {
 			"overall": [
@@ -983,7 +983,7 @@
 		"source": "DSC_6045_Original - 深谷美波.jpeg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "深谷美波",
 		"colorTags": {
 			"overall": [],
@@ -1003,7 +1003,7 @@
 		"source": "DSC_6396 - 深谷美波.jpeg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "深谷美波",
 		"colorTags": {
 			"overall": [
@@ -1026,7 +1026,7 @@
 		"source": "GNHU7932 - 鈴木宗和.JPG",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "鈴木宗和",
 		"colorTags": {
 			"overall": [
@@ -1048,7 +1048,7 @@
 		"source": "IMG_0251 - 森田早紀.jpeg",
 		"width": 2765,
 		"height": 3455,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "森田早紀",
 		"colorTags": {
 			"overall": [
@@ -1070,7 +1070,7 @@
 		"source": "IMG_2744 - 海野陽斗.jpeg",
 		"width": 2048,
 		"height": 1366,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "海野陽斗",
 		"colorTags": {
 			"overall": [],
@@ -1091,7 +1091,7 @@
 		"source": "IMG_2745 - 海野陽斗.jpeg",
 		"width": 2048,
 		"height": 1366,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "海野陽斗",
 		"colorTags": {
 			"overall": [],
@@ -1111,7 +1111,7 @@
 		"source": "IMG_2746 - 海野陽斗.jpeg",
 		"width": 2048,
 		"height": 1366,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "海野陽斗",
 		"colorTags": {
 			"overall": [],
@@ -1130,7 +1130,7 @@
 		"source": "IMG_2747 - 海野陽斗.jpeg",
 		"width": 1366,
 		"height": 2048,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "海野陽斗",
 		"colorTags": {
 			"overall": [],
@@ -1151,7 +1151,7 @@
 		"source": "IMG_2748 - 海野陽斗.jpeg",
 		"width": 2048,
 		"height": 1366,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "海野陽斗",
 		"colorTags": {
 			"overall": [],
@@ -1171,7 +1171,7 @@
 		"source": "IMG_3341 - 倉田侑季乃.jpeg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "倉田侑季乃",
 		"colorTags": {
 			"overall": [
@@ -1192,7 +1192,7 @@
 		"source": "IMG_3354 - 倉田侑季乃.jpeg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "倉田侑季乃",
 		"colorTags": {
 			"overall": [],
@@ -1211,7 +1211,7 @@
 		"source": "IMG_3934 - 倉田侑季乃.jpeg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "倉田侑季乃",
 		"colorTags": {
 			"overall": [],
@@ -1232,7 +1232,7 @@
 		"source": "IMG_3939 - 倉田侑季乃.jpeg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "倉田侑季乃",
 		"colorTags": {
 			"overall": [
@@ -1255,7 +1255,7 @@
 		"source": "IMG_5083 - 溝口結衣.jpeg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "溝口結衣",
 		"colorTags": {
 			"overall": [
@@ -1278,7 +1278,7 @@
 		"source": "IMG_5727 - 石井結菜.JPG",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "石井結菜",
 		"colorTags": {
 			"overall": [
@@ -1301,7 +1301,7 @@
 		"source": "IMG_5781 - 石井結菜.JPG",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "石井結菜",
 		"colorTags": {
 			"overall": [
@@ -1321,7 +1321,7 @@
 		"source": "IMG_5977 - 石井結菜.JPG",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "石井結菜",
 		"colorTags": {
 			"overall": [],
@@ -1340,7 +1340,7 @@
 		"source": "IMG_6760 - 森田早紀.jpeg",
 		"width": 2448,
 		"height": 3264,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "森田早紀",
 		"colorTags": {
 			"overall": [],
@@ -1361,7 +1361,7 @@
 		"source": "IMG_7128 - 森田早紀.jpeg",
 		"width": 3264,
 		"height": 2448,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "森田早紀",
 		"colorTags": {
 			"overall": [
@@ -1382,7 +1382,7 @@
 		"source": "IMG_8198 - 溝口結衣.jpeg",
 		"width": 1307,
 		"height": 873,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "溝口結衣",
 		"colorTags": {
 			"overall": [
@@ -1405,7 +1405,7 @@
 		"source": "IMG_8242 - 森田早紀.jpeg",
 		"width": 2329,
 		"height": 2911,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "森田早紀",
 		"colorTags": {
 			"overall": [
@@ -1428,7 +1428,7 @@
 		"source": "IMG_8302 - 溝口結衣.jpeg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "溝口結衣",
 		"colorTags": {
 			"overall": [
@@ -1451,7 +1451,7 @@
 		"source": "IMG_8790 - 森田早紀.jpeg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "森田早紀",
 		"colorTags": {
 			"overall": [],
@@ -1472,7 +1472,7 @@
 		"source": "IMG_8826 - 森田早紀.jpeg",
 		"width": 2994,
 		"height": 2994,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "森田早紀",
 		"colorTags": {
 			"overall": [],
@@ -1493,7 +1493,7 @@
 		"source": "KZJY3477 - 鈴木宗和.JPG",
 		"width": 2048,
 		"height": 2048,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "鈴木宗和",
 		"colorTags": {
 			"overall": [],
@@ -1514,7 +1514,7 @@
 		"source": "LIAF7028 - 鈴木宗和.PNG",
 		"width": 3840,
 		"height": 2161,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "鈴木宗和",
 		"colorTags": {
 			"overall": [],
@@ -1535,7 +1535,7 @@
 		"source": "P1021405-1 - 山下孝仁.jpg",
 		"width": 3326,
 		"height": 2079,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "山下孝仁",
 		"colorTags": {
 			"overall": [],
@@ -1555,7 +1555,7 @@
 		"source": "P1032138 - 倉田侑季乃.jpeg",
 		"width": 2465,
 		"height": 3287,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "倉田侑季乃",
 		"colorTags": {
 			"overall": [
@@ -1578,7 +1578,7 @@
 		"source": "P1068442-14 - 山下孝仁.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "山下孝仁",
 		"colorTags": {
 			"overall": [],
@@ -1597,7 +1597,7 @@
 		"source": "TRFI0682 - 鈴木宗和.JPG",
 		"width": 3840,
 		"height": 2559,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "鈴木宗和",
 		"colorTags": {
 			"overall": [
@@ -1618,7 +1618,7 @@
 		"source": "photos-naga/nagase1.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1637,7 +1637,7 @@
 		"source": "photos-naga/nagase10.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -1660,7 +1660,7 @@
 		"source": "photos-naga/nagase12.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1679,7 +1679,7 @@
 		"source": "photos-naga/nagase15.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1696,7 +1696,7 @@
 		"source": "photos-naga/nagase16.JPG",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1716,7 +1716,7 @@
 		"source": "photos-naga/nagase17.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1737,7 +1737,7 @@
 		"source": "photos-naga/nagase19.JPG",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1758,7 +1758,7 @@
 		"source": "photos-naga/nagase2.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -1779,7 +1779,7 @@
 		"source": "photos-naga/nagase20.JPG",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1798,7 +1798,7 @@
 		"source": "photos-naga/nagase3.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1817,7 +1817,7 @@
 		"source": "photos-naga/nagase4.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1834,7 +1834,7 @@
 		"source": "photos-naga/nagase5.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1855,7 +1855,7 @@
 		"source": "photos-naga/nagase6.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1875,7 +1875,7 @@
 		"source": "photos-naga/nagase7.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -1892,7 +1892,7 @@
 		"source": "photos-naga/nagase8.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -1915,7 +1915,7 @@
 		"source": "photos-naga/nagase9.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -1937,7 +1937,7 @@
 		"source": "りょた - 打木崚太/りょた-01.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -1958,7 +1958,7 @@
 		"source": "りょた - 打木崚太/りょた-02.jpg",
 		"width": 3840,
 		"height": 2671,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -1980,7 +1980,7 @@
 		"source": "りょた - 打木崚太/りょた-03.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2001,7 +2001,7 @@
 		"source": "りょた - 打木崚太/りょた-04.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2024,7 +2024,7 @@
 		"source": "りょた - 打木崚太/りょた-05.jpg",
 		"width": 2423,
 		"height": 3634,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2045,7 +2045,7 @@
 		"source": "りょた - 打木崚太/りょた-06.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2068,7 +2068,7 @@
 		"source": "りょた - 打木崚太/りょた-07.jpg",
 		"width": 1739,
 		"height": 1304,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2091,7 +2091,7 @@
 		"source": "りょた - 打木崚太/りょた-08.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2111,7 +2111,7 @@
 		"source": "りょた - 打木崚太/りょた-09.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2133,7 +2133,7 @@
 		"source": "りょた - 打木崚太/りょた-10.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2154,7 +2154,7 @@
 		"source": "りょた - 打木崚太/りょた-11.jpg",
 		"width": 2780,
 		"height": 3707,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2173,7 +2173,7 @@
 		"source": "りょた - 打木崚太/りょた-12.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2197,7 +2197,7 @@
 		"source": "りょた - 打木崚太/りょた-13.jpg",
 		"width": 2399,
 		"height": 3599,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2218,7 +2218,7 @@
 		"source": "りょた - 打木崚太/りょた-14.jpg",
 		"width": 2497,
 		"height": 3746,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2239,7 +2239,7 @@
 		"source": "りょた - 打木崚太/りょた-15.jpg",
 		"width": 2531,
 		"height": 3796,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2259,7 +2259,7 @@
 		"source": "りょた - 打木崚太/りょた-16.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2280,7 +2280,7 @@
 		"source": "りょた - 打木崚太/りょた-17.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2302,7 +2302,7 @@
 		"source": "りょた - 打木崚太/りょた-18.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2322,7 +2322,7 @@
 		"source": "りょた - 打木崚太/りょた-19.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2343,7 +2343,7 @@
 		"source": "りょた - 打木崚太/りょた-20.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2366,7 +2366,7 @@
 		"source": "りょた - 打木崚太/りょた-21.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2387,7 +2387,7 @@
 		"source": "りょた - 打木崚太/りょた-22.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2408,7 +2408,7 @@
 		"source": "りょた - 打木崚太/りょた-23.jpg",
 		"width": 1080,
 		"height": 1616,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2431,7 +2431,7 @@
 		"source": "りょた - 打木崚太/りょた-24.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2452,7 +2452,7 @@
 		"source": "りょた - 打木崚太/りょた-25.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2473,7 +2473,7 @@
 		"source": "りょた - 打木崚太/りょた-26.jpg",
 		"width": 3007,
 		"height": 3007,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2494,7 +2494,7 @@
 		"source": "りょた - 打木崚太/りょた-27.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2514,7 +2514,7 @@
 		"source": "りょた - 打木崚太/りょた-28.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2535,7 +2535,7 @@
 		"source": "りょた - 打木崚太/りょた-29.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2557,7 +2557,7 @@
 		"source": "りょた - 打木崚太/りょた-30.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2577,7 +2577,7 @@
 		"source": "りょた - 打木崚太/りょた-31.jpg",
 		"width": 2048,
 		"height": 3072,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2598,7 +2598,7 @@
 		"source": "りょた - 打木崚太/りょた-32.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2619,7 +2619,7 @@
 		"source": "りょた - 打木崚太/りょた-33.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2640,7 +2640,7 @@
 		"source": "りょた - 打木崚太/りょた-34.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2663,7 +2663,7 @@
 		"source": "りょた - 打木崚太/りょた-35.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2684,7 +2684,7 @@
 		"source": "りょた - 打木崚太/りょた-36.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2706,7 +2706,7 @@
 		"source": "りょた - 打木崚太/りょた-37.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2725,7 +2725,7 @@
 		"source": "りょた - 打木崚太/りょた-38.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2745,7 +2745,7 @@
 		"source": "りょた - 打木崚太/りょた-39.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -2766,7 +2766,7 @@
 		"source": "りょた - 打木崚太/りょた-40.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2789,7 +2789,7 @@
 		"source": "りょた - 打木崚太/りょた-41.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2813,7 +2813,7 @@
 		"source": "りょた - 打木崚太/りょた-42.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2835,7 +2835,7 @@
 		"source": "りょた - 打木崚太/りょた-43.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2858,7 +2858,7 @@
 		"source": "りょた - 打木崚太/りょた-44.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2880,7 +2880,7 @@
 		"source": "りょた - 打木崚太/りょた-45.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2904,7 +2904,7 @@
 		"source": "りょた - 打木崚太/りょた-46.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2927,7 +2927,7 @@
 		"source": "りょた - 打木崚太/りょた-47.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2950,7 +2950,7 @@
 		"source": "りょた - 打木崚太/りょた-48.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2971,7 +2971,7 @@
 		"source": "りょた - 打木崚太/りょた-49.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -2992,7 +2992,7 @@
 		"source": "りょた - 打木崚太/りょた-50.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -3015,7 +3015,7 @@
 		"source": "りょた - 打木崚太/りょた-51.jpg",
 		"width": 2273,
 		"height": 3409,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -3034,7 +3034,7 @@
 		"source": "りょた - 打木崚太/りょた-52.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -3056,7 +3056,7 @@
 		"source": "りょた - 打木崚太/りょた-53.jpg",
 		"width": 3840,
 		"height": 2560,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -3078,7 +3078,7 @@
 		"source": "りょた - 打木崚太/りょた-54.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -3102,7 +3102,7 @@
 		"source": "りょた - 打木崚太/りょた-55.jpg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -3119,7 +3119,7 @@
 		"source": "りょた - 打木崚太/りょた-56.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -3140,7 +3140,7 @@
 		"source": "りょた - 打木崚太/りょた-57.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -3162,7 +3162,7 @@
 		"source": "りょた - 打木崚太/りょた-58.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -3185,7 +3185,7 @@
 		"source": "りょた - 打木崚太/りょた-59.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -3206,7 +3206,7 @@
 		"source": "りょた - 打木崚太/りょた-60.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -3226,7 +3226,7 @@
 		"source": "りょた - 打木崚太/りょた-61.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -3249,7 +3249,7 @@
 		"source": "りょた - 打木崚太/りょた-62.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -3272,7 +3272,7 @@
 		"source": "りょた - 打木崚太/りょた-63.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [
@@ -3295,7 +3295,7 @@
 		"source": "りょた - 打木崚太/りょた-64.jpg",
 		"width": 2560,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "打木崚太",
 		"colorTags": {
 			"overall": [],
@@ -3316,7 +3316,7 @@
 		"source": "シャキット10.25　編集やり直し - 倉田侑季乃.jpeg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": "倉田侑季乃",
 		"colorTags": {
 			"overall": [],
@@ -3337,7 +3337,7 @@
 		"source": "写真部用50/IMG_20260311_172200_30616.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3356,7 +3356,7 @@
 		"source": "写真部用50/IMG_20260314_230343_30377.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3376,7 +3376,7 @@
 		"source": "写真部用50/IMG_20260317_214851_30313.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3397,7 +3397,7 @@
 		"source": "写真部用50/IMG_20260321_154511_30194.jpg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3417,7 +3417,7 @@
 		"source": "写真部用50/IMG_20260321_172241_30142.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3438,7 +3438,7 @@
 		"source": "写真部用50/IMG_20260322_163059_30065.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -3460,7 +3460,7 @@
 		"source": "写真部用50/IMG_20260323_184233_30016.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3477,7 +3477,7 @@
 		"source": "写真部用50/IMG_20260326_172829_29828.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -3500,7 +3500,7 @@
 		"source": "写真部用50/IMG_20260328_191215_29690.jpg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3517,7 +3517,7 @@
 		"source": "写真部用50/IMG_20260412_152814_28665.jpg",
 		"width": 2893,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -3540,7 +3540,7 @@
 		"source": "写真部用50/IMG_20260412_155551_28588.jpg",
 		"width": 2891,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3561,7 +3561,7 @@
 		"source": "写真部用50/IMG_20260415_005744_28540.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3580,7 +3580,7 @@
 		"source": "写真部用50/IMG_20260419_211908_28343.jpg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3601,7 +3601,7 @@
 		"source": "写真部用50/IMG_20260425_171500_28032.jpg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3622,7 +3622,7 @@
 		"source": "写真部用50/IMG_20260427_181125_27699.jpg",
 		"width": 2891,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3643,7 +3643,7 @@
 		"source": "写真部用50/IMG_20260511_141123_26438.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -3665,7 +3665,7 @@
 		"source": "写真部用50/IMG_20260511_152722_26394.jpg",
 		"width": 3840,
 		"height": 2891,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3686,7 +3686,7 @@
 		"source": "写真部用50/IMG_20260529_173847_25360.jpg",
 		"width": 2891,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3703,7 +3703,7 @@
 		"source": "写真部用50/IMG_20260531_174258_24880.jpg",
 		"width": 3840,
 		"height": 2891,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3723,7 +3723,7 @@
 		"source": "写真部用50/IMG_20260531_181917_24772.jpg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3743,7 +3743,7 @@
 		"source": "写真部用50/IMG_20260531_183412_24724.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3764,7 +3764,7 @@
 		"source": "写真部用50/IMG_20260531_183653_24754.jpg",
 		"width": 3840,
 		"height": 2891,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -3787,7 +3787,7 @@
 		"source": "写真部用50/IMG_20260531_191826_24684.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3808,7 +3808,7 @@
 		"source": "写真部用50/IMG_20260531_192848_24604.jpg",
 		"width": 2891,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3827,7 +3827,7 @@
 		"source": "写真部用50/IMG_20260606_185026_24382.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3848,7 +3848,7 @@
 		"source": "写真部用50/IMG_20260606_185147_24351.jpg",
 		"width": 2891,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -3869,7 +3869,7 @@
 		"source": "写真部用50/IMG_20260608_002506_24329.jpg",
 		"width": 3840,
 		"height": 2891,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3888,7 +3888,7 @@
 		"source": "写真部用50/IMG_20260614_121134_32611.jpg",
 		"width": 3840,
 		"height": 2891,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3907,7 +3907,7 @@
 		"source": "写真部用50/IMG_20260617_191854_32541.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3928,7 +3928,7 @@
 		"source": "写真部用50/IMG_20260624_221900_32411.jpg",
 		"width": 3840,
 		"height": 2891,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -3950,7 +3950,7 @@
 		"source": "写真部用50/IMG_20260625_213044_32406.jpg",
 		"width": 2891,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3967,7 +3967,7 @@
 		"source": "写真部用50/IMG_20260708_171015_31805.jpg",
 		"width": 2891,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -3984,7 +3984,7 @@
 		"source": "写真部用50/IMG_20260708_180253_31785.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4006,7 +4006,7 @@
 		"source": "写真部用50/IMG_20260718_174741_31841.jpg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4026,7 +4026,7 @@
 		"source": "写真部用50/IMG_20260729_163815_31426.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4048,7 +4048,7 @@
 		"source": "写真部用50/IMG_20260729_163952_31429.jpg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4067,7 +4067,7 @@
 		"source": "写真部用50/IMG_20260815_122525_28017.jpg",
 		"width": 2891,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4087,7 +4087,7 @@
 		"source": "写真部用50/IMG_20260815_130906_27884.jpg",
 		"width": 3840,
 		"height": 2891,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4108,7 +4108,7 @@
 		"source": "写真部用50/IMG_20260825_084211_26496.jpg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4129,7 +4129,7 @@
 		"source": "写真部用50/IMG_20260825_090445_26462.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4150,7 +4150,7 @@
 		"source": "写真部用50/IMG_20260830_171417_26261.jpg",
 		"width": 3840,
 		"height": 2891,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4170,7 +4170,7 @@
 		"source": "写真部用50/IMG_20260912_125658_25676.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4191,7 +4191,7 @@
 		"source": "写真部用50/IMG_20260914_111116_25226.jpg",
 		"width": 3840,
 		"height": 2891,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4208,7 +4208,7 @@
 		"source": "写真部用50/IMG_20260918_175121_24781.jpg",
 		"width": 3840,
 		"height": 2891,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4230,7 +4230,7 @@
 		"source": "写真部用50/IMG_20260930_132327_34024.jpg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4247,7 +4247,7 @@
 		"source": "写真部用50/IMG_20261005_145047.jpg",
 		"width": 2850,
 		"height": 2143,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4268,7 +4268,7 @@
 		"source": "写真部用50/IMG_20261019_140147_33363.jpg",
 		"width": 3840,
 		"height": 2891,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4292,7 +4292,7 @@
 		"source": "写真部用50/IMG_20261107_144833_34527.jpg",
 		"width": 2880,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4309,7 +4309,7 @@
 		"source": "写真部用50/IMG_20261116_205932_136756.jpg",
 		"width": 3840,
 		"height": 2880,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4329,7 +4329,7 @@
 		"source": "写真部用50/WM_1780041090917.png",
 		"width": 2266,
 		"height": 3009,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4350,7 +4350,7 @@
 		"source": "学祭/DSC_2856.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4371,7 +4371,7 @@
 		"source": "学祭/DSC_2949.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4394,7 +4394,7 @@
 		"source": "学祭/DSC_3290.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4415,7 +4415,7 @@
 		"source": "学祭/DSC_3761.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4436,7 +4436,7 @@
 		"source": "学祭/DSC_3799.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4458,7 +4458,7 @@
 		"source": "学祭/_DSC0874.jpg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4481,7 +4481,7 @@
 		"source": "学祭/_DSC0906.jpg",
 		"width": 3840,
 		"height": 2484,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4504,7 +4504,7 @@
 		"source": "学祭/_DSC0921.jpg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4524,7 +4524,7 @@
 		"source": "学祭/_DSC1038.jpg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4547,7 +4547,7 @@
 		"source": "学祭/_DSC1047.jpg",
 		"width": 2555,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4569,7 +4569,7 @@
 		"source": "学祭/_DSC1208.jpg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4590,7 +4590,7 @@
 		"source": "学祭/_DSC1279.jpg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4610,7 +4610,7 @@
 		"source": "学祭/_DSC1691.jpg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4632,7 +4632,7 @@
 		"source": "学祭/_DSC1695.jpg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4655,7 +4655,7 @@
 		"source": "学祭/_DSC1774.jpg",
 		"width": 2555,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4678,7 +4678,7 @@
 		"source": "学祭/_DSC1814.jpg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4701,7 +4701,7 @@
 		"source": "学祭/_DSC2160.jpg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4722,7 +4722,7 @@
 		"source": "学祭/_DSC2576.jpg",
 		"width": 2555,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4742,7 +4742,7 @@
 		"source": "学祭/_DSC2722.jpg",
 		"width": 2555,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4764,7 +4764,7 @@
 		"source": "学祭/_DSC2770.jpg",
 		"width": 2555,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4787,7 +4787,7 @@
 		"source": "学祭/_DSC3112.jpg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4809,7 +4809,7 @@
 		"source": "学祭/_DSC3205.jpg",
 		"width": 2555,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4830,7 +4830,7 @@
 		"source": "学祭/_DSC3982.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4849,7 +4849,7 @@
 		"source": "学祭/_DSC4055.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4870,7 +4870,7 @@
 		"source": "学祭/_DSC4602.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4893,7 +4893,7 @@
 		"source": "学祭/_DSC4903.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -4910,7 +4910,7 @@
 		"source": "学祭/_DSC4951.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4931,7 +4931,7 @@
 		"source": "学祭/_DSC5216.jpg",
 		"width": 3840,
 		"height": 2575,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4952,7 +4952,7 @@
 		"source": "学祭/_DSC5963.jpg",
 		"width": 2563,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4974,7 +4974,7 @@
 		"source": "学祭/_DSC5965.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -4996,7 +4996,7 @@
 		"source": "学祭/_DSC6882.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -5013,7 +5013,7 @@
 		"source": "学祭/_DSC6892.jpg",
 		"width": 2615,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -5032,7 +5032,7 @@
 		"source": "学祭/_DSC7140.jpg",
 		"width": 3840,
 		"height": 2555,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -5052,7 +5052,7 @@
 		"source": "学祭/_DSC7222.jpg",
 		"width": 2535,
 		"height": 3840,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -5072,7 +5072,7 @@
 		"source": "学祭/_DSC7248.jpg",
 		"width": 3840,
 		"height": 2563,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -5093,7 +5093,7 @@
 		"source": "学祭/_MG_5713.jpg",
 		"width": 3456,
 		"height": 2304,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -5114,7 +5114,7 @@
 		"source": "学祭/_MG_5733.jpg",
 		"width": 2048,
 		"height": 1365,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -5135,7 +5135,7 @@
 		"source": "学祭/_MG_5904.jpg",
 		"width": 3456,
 		"height": 2304,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
@@ -5156,7 +5156,7 @@
 		"source": "学祭/_MG_6101.jpg",
 		"width": 2304,
 		"height": 3456,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -5176,7 +5176,7 @@
 		"source": "学祭/_MG_6120.jpg",
 		"width": 2304,
 		"height": 3456,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [],
@@ -5197,7 +5197,7 @@
 		"source": "学祭/歩き２.jpg",
 		"width": 3240,
 		"height": 2160,
-		"shareAllowed": false,
+		"shareAllowed": true,
 		"creditName": null,
 		"colorTags": {
 			"overall": [
