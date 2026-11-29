@@ -234,6 +234,29 @@ describe("写真の選定", () => {
 		expect(selection.selected.map((pick) => pick.tier)).toEqual([2, 2]);
 		expect(selection).toMatchObject({ shortage: 0, contentStatus: "unavailable" });
 	});
+
+	it("色と内容の優先順位を守り、同順位の候補からは診断ごとに選び直す", () => {
+		const photos = [
+			photo("old", ["jade"]),
+			photo("lower-priority", [], ["jade"]),
+			photo("content-match", ["jade"]),
+			photo("new", ["jade"]),
+			photo("wrong-color", ["rose"]),
+		];
+		const select = (shuffleSeed: string) =>
+			selectPhotos({
+				photos,
+				colors: ["jade", "amber"],
+				contentMatches: [match("lower-priority"), match("content-match"), match("wrong-color")],
+				count: 2,
+				policyVersion: "photo-policy-v3-shuffle",
+				shuffleSeed,
+			}).selected.map(({ photoId }) => photoId);
+		const results = Array.from({ length: 12 }, (_, index) => select(`result-${index}`));
+		expect(results.every(([first]) => first === "content-match")).toBe(true);
+		expect(new Set(results.map(([, second]) => second))).toEqual(new Set(["old", "new"]));
+		expect(select("result-0")).toEqual(results[0]);
+	});
 });
 
 describe("AIで結果を決める", () => {
