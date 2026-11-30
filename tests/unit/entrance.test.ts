@@ -64,6 +64,15 @@ describe("page entrance perspective", () => {
 		expect(orbEntranceDelay("a", 3)).toBe(orbEntranceDelay("a", 3));
 	});
 
+
+	it("keeps the original stagger and settles within two seconds as the archive grows", () => {
+		const delays = Array.from({ length: 150 }, (_, index) => orbEntranceDelay(`result-${index}`, index));
+		expect(delays[1] - delays[0]).toBeGreaterThan(0);
+		expect(orbEntranceDelay("same", 0) + 16).toBe(orbEntranceDelay("same", 1));
+		expect(orbEntranceDelay("same", 50)).toBe(orbEntranceDelay("same", 149));
+		expect(Math.max(...delays) + ENTRANCE_DURATION_MS).toBeLessThan(2000);
+	});
+
 	it("finishes at the exact original positions with no blur or residual scaling", () => {
 		for (let index = 0; index < 50; index++) {
 			const delay = orbEntranceDelay(`preview-${index}`, index);
