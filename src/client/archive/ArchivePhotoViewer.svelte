@@ -100,7 +100,7 @@
 </div>
 
 <style>
-	.photo-viewer { position:fixed; inset:0; z-index:40; overflow-y:auto; overscroll-behavior:contain; background:rgba(0,0,0,.8); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); padding:clamp(20px,8.81dvh,77px) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left)); color:#fff; }
+	.photo-viewer { position:fixed; inset:0; z-index:40; overflow-y:auto; overscroll-behavior:contain; background:#000; padding:clamp(20px,8.81dvh,77px) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left)); color:#fff; }
 	.viewer-content { width:min(100%,calc(max(120px,100dvh - 270px) * 362 / 479),900px); margin-inline:auto; }
 	.viewer-toolbar { display:flex; justify-content:flex-end; }
 	button { display:grid; place-items:center; padding:0; border:0; color:white; cursor:pointer; transition:background-color 140ms ease-out; }
@@ -108,10 +108,10 @@
 	button img { display:block; }
 	button:focus-visible { outline:2px solid white; outline-offset:3px; }
 	button:disabled { opacity:.25; cursor:default; }
-	.image-frame { margin-top:27px; width:100%; aspect-ratio:362/479; background:#272727; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; }
-	.image-transform { width:100%; height:100%; transform-origin:center; }
-	.full-photo { -webkit-user-drag:none; display:block; width:100%; height:100%; object-fit:contain; }
-	.placeholder { width:100%; height:100%; }
+	.image-frame { margin:27px auto 0; width:fit-content; max-width:100%; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; }
+	.image-transform { transform-origin:center; }
+	.full-photo { -webkit-user-drag:none; display:block; width:auto; height:auto; max-width:100%; max-height:max(120px,calc(100dvh - 270px)); }
+	.placeholder { width:120px; height:120px; }
 	.credit { margin:10px 0 0; text-align:center; font-size:13px; color:#ccc; overflow-wrap:anywhere; }
 	.navigation { display:flex; justify-content:center; gap:9px; margin-top:20px; }
 	.navigation button { width:44px; height:44px; background:transparent; border-radius:6px; }
