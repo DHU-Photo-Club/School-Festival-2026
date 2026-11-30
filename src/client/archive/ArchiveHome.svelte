@@ -171,7 +171,7 @@
 		<section bind:this={gridScroll} class="grid-scroll" onscroll={(event) => { gridScrolled = event.currentTarget.scrollTop > 0; }} aria-label="写真のグリッド">
 			<header class="grid-header">{@render brand()}</header>
 			<div class="photo-grid">
-				{#each entries as entry (entry.id)}
+				{#each [...entries].reverse() as entry (entry.id)}
 					<div class="grid-card" class:is-target={targetId === entry.id} data-entry-id={entry.id} role="button" tabindex="0" aria-label={`${entry.nickname}の詳細を開く`} onclick={() => openEntry(entry.id)} onkeydown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openEntry(entry.id); } }}>
 						<div class="grid-orb"><OrbImage src={entry.gridImage} motionKey={entry.id} paused={!!selectedEntry} /></div>
 						<p class="grid-caption">{entry.nickname}</p>
