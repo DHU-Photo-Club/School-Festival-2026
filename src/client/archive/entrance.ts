@@ -1,5 +1,6 @@
 export const ENTRANCE_DURATION_MS = 900;
 export const ENTRANCE_DEPTH = 0.6;
+const ORB_STAGGER_LIMIT_MS = 800;
 
 /** Remove the filter once visually sharp, rather than keeping a near-zero SVG blur surface. */
 export function entranceFilter(blur: number): string {
@@ -10,7 +11,7 @@ export function entranceFilter(blur: number): string {
 export function orbEntranceDelay(id: string, index: number): number {
 	let hash = 2166136261;
 	for (const char of id) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619);
-	return 220 + index * 16 + (hash >>> 0) % 12;
+	return 220 + Math.min(index * 16, ORB_STAGGER_LIMIT_MS) + (hash >>> 0) % 12;
 }
 
 /** Perspective projection with fixed world X/Y and depth approaching the scene plane. */

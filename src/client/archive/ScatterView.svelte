@@ -8,7 +8,7 @@
 	const uiIntro = getContext<UiEntranceController>(UI_ENTRANCE_CONTEXT);
 	import { ScatterCamera, LOGO_TARGET, MIN_SCALE, MAX_SCALE, floatingLagSeconds, limitVector, stepFloating, centeredPose, type FloatingState } from "./scatter-camera";
 
-	let { entries, children, targetId = null, searchRequest = 0, onSelect = () => {}, intro = false, onIntroComplete = () => {}, paused = false }: { paused?: boolean; entries: ArchiveEntry[]; children: Snippet; targetId?: string | null; searchRequest?: number; onSelect?: (id: string) => void; intro?: boolean; onIntroComplete?: (interrupted: boolean) => void } = $props();
+	let { entries, children, targetId = null, searchRequest = 0, onSelect = () => {}, ready, intro = false, onIntroComplete = () => {}, paused = false }: { paused?: boolean; entries: ArchiveEntry[]; children: Snippet; targetId?: string | null; searchRequest?: number; onSelect?: (id: string) => void; ready: boolean; intro?: boolean; onIntroComplete?: (interrupted: boolean) => void } = $props();
 	let introActive = $state(untrack(() => intro));
 	let logoArrival: HTMLDivElement;
 	const camera = new ScatterCamera([]);
@@ -53,7 +53,8 @@
 		for (const [index, entry] of entries.entries()) {
 			const item = floating.get(entry.id);
 			if (!item) continue;
-			const arrival = entrancePose(entry.x, entry.y, elapsed, orbEntranceDelay(entry.id, index));
+			// The newest entries are closest to the logo, so they enter first.
+			const arrival = entrancePose(entry.x, entry.y, elapsed, orbEntranceDelay(entry.id, entries.length - 1 - index));
 			item.anchor.style.setProperty("--intro-x", `${arrival.x}px`);
 			item.anchor.style.setProperty("--intro-y", `${arrival.y}px`);
 			item.arrival.style.setProperty("--intro-scale", String(arrival.scale));
@@ -65,7 +66,7 @@
 	}
 
 	function ensureFrame() {
-		if (paused || !mounted || frameId || document.visibilityState !== "visible") return;
+		if (paused || (introActive && !ready) || !mounted || frameId || document.visibilityState !== "visible") return;
 		lastFrame = performance.now();
 		frameId = requestAnimationFrame(frame);
 	}
@@ -209,6 +210,11 @@
 	$effect(() => { if (!intro) untrack(() => finishIntro()); });
 	$effect(() => { const targets = entries; untrack(() => { camera.setTargets(targets); ensureFrame(); }); });
 	$effect(() => {
+		if (!ready) return;
+		// Start the shared clock after the list has settled and the initial scene can render.
+		untrack(() => { uiIntro.start(); ensureFrame(); });
+	});
+	$effect(() => {
 		const id = targetId; void searchRequest;
 		untrack(() => {
 			if (id) { finishIntro(); pointers.clear(); dragging = false; camera.focus(id); }
@@ -223,7 +229,6 @@
 		camera.resize(bounds.width, bounds.height);
 		if (matchMedia("(min-width: 1024px)").matches) camera.zoomAt(1.5);
 		renderedPose = camera.pose; pose = camera.pose;
-		uiIntro.start();
 		const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 		function preferenceChanged() { camera.setReducedMotion(reduced.matches); if (reduced.matches) { clearFloating(); finishIntro(); } ensureFrame(); }
 		preferenceChanged();

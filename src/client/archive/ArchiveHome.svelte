@@ -88,7 +88,7 @@
 	let canvas: HTMLDivElement;
 	const uiIntro = new UiEntranceController(() => canvas, () => { initialEntrance = false; });
 	setContext(UI_ENTRANCE_CONTEXT, uiIntro);
-	onMount(() => { uiIntro.start(); return () => uiIntro.destroy(); });
+	onMount(() => () => uiIntro.destroy());
 	let reducedMotion = $state(false);
 	onMount(() => {
 		const preference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -182,7 +182,7 @@
 		</div>
 	{:else}
 		<div class="mode-layer" transition:blur={viewTransition} inert={viewMode !== "scatter"} aria-hidden={viewMode !== "scatter"}>
-			<ScatterView paused={!!selectedEntry} onSelect={openEntry} {entries} {targetId} {searchRequest} intro={initialEntrance} onIntroComplete={(interrupted) => { initialEntrance = false; if (interrupted) uiIntro.finish(true); }}>{@render brand()}</ScatterView>
+			<ScatterView paused={!!selectedEntry} onSelect={openEntry} {entries} {targetId} {searchRequest} ready={archiveStatus !== "loading"} intro={initialEntrance} onIntroComplete={(interrupted) => { initialEntrance = false; if (interrupted) uiIntro.finish(true); }}>{@render brand()}</ScatterView>
 		</div>
 	{/if}
 
